@@ -7,18 +7,18 @@ import { clearSession, isMember, requireCtx, setSession } from "@/lib/auth";
 
 const DUMMY_HASH = bcrypt.hashSync("zamanlama-esitleme", 10);
 
-export type LoginState = { error?: string };
+export type LoginState = { error?: string; email?: string };
 
 export async function login(_: LoginState, form: FormData): Promise<LoginState> {
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
-  if (!email || !password) return { error: "E-posta ve şifre gerekli." };
+  if (!email || !password) return { error: "E-posta ve şifre gerekli.", email };
   const user = await db.query.users.findFirst({ where: eq(schema.users.email, email) });
   // Kullanıcı yoksa da karşılaştırma yaparak yanıt süresini eşitleriz.
   const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
-  if (!user || !ok) return { error: "E-posta veya şifre hatalı." };
+  if (!user || !ok) return { error: "E-posta veya şifre hatalı.", email };
   const m = await db.query.memberships.findFirst({ where: eq(schema.memberships.userId, user.id) });
-  if (!m) return { error: "Bu kullanıcı henüz bir firmaya bağlı değil." };
+  if (!m) return { error: "Bu kullanıcı henüz bir firmaya bağlı değil.", email };
   await setSession(user.id, m.tenantId);
   redirect("/panel");
 }
