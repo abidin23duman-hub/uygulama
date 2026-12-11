@@ -8,7 +8,7 @@ import { changeRole, pendingInvites, removeMember, revokeInvite } from "./action
 import { InviteForm, RoleSelect } from "./forms";
 
 export const metadata: Metadata = { title: "Ekip" };
-const ROLE = { owner: "Sahip", manager: "Yönetici", viewer: "İzleyici" } as const;
+const ROLE = { owner: "Sahip", manager: "Yönetici", viewer: "İzleyici", field: "Saha personeli" } as const;
 const fmt = (d: Date) => d.toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" });
 
 export default async function Team() {
@@ -24,7 +24,7 @@ export default async function Team() {
     <>
       <PageHead title="Ekip" sub="Kullanıcılar, roller ve davetler" />
       <div className="r11">
-        <Card title="Kullanıcılar" note="Sahip her şeyi yönetir. Yönetici veri yükler, bağlantı kurar, hedef girer ve davet gönderir. İzleyici yalnızca görür.">
+        <Card title="Kullanıcılar" note="Sahip her şeyi yönetir. Yönetici veri yükler, bağlantı kurar, hedef girer ve davet gönderir. Saha personeli rakip fiyatı girer. İzleyici yalnızca görür.">
           <Table stack cols={[{ head: "Ad" }, { head: "E-posta" }, { head: "Rol" }, { head: "" }]}
             rows={people.map((p) => [
               p.name, p.email,

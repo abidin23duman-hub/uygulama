@@ -7,6 +7,7 @@
  *   satislar:   d, cust, prod, amount, cost (cost olmayabilir)   parametreler: @from, @to
  *   bakiyeler:  code, bal                                         (pozitif = müşteri borçlu)
  *   borclar:    code, d, amt                                      parametre: @since
+ *   alislar:    d, supp, prod, qty, amount                        parametreler: @from, @to (supp: tedarikçi unvanı)
  *
  * ÖNEMLİ: Tablo ve alan adları ERP sürümüne ve firmanın kurulumuna göre değişebilir.
  * İlk kurulumda `--test` ile her sorguyu çalıştırıp sonuçları muhasebe raporlarıyla karşılaştırın.
@@ -39,6 +40,16 @@ function logo(cfg) {
       FROM ${TP("CLFLINE")} L JOIN ${T("CLCARD")} C ON C.LOGICALREF = L.CLIENTREF
       WHERE L.CANCELLED = 0 AND L.SIGN = 0 AND L.DATE_ >= @since
       GROUP BY C.CODE, CAST(L.DATE_ AS date)`,
+    // TRCODE 1 satınalma faturası, 6 satınalma iade faturası. AMOUNT miktar, LINENET net tutar.
+    alislar: `SELECT CAST(S.DATE_ AS date) AS d, C.DEFINITION_ AS supp, I.CODE AS prod,
+        SUM(CASE WHEN S.TRCODE = 6 THEN -S.AMOUNT ELSE S.AMOUNT END) AS qty,
+        SUM(CASE WHEN S.TRCODE = 6 THEN -S.LINENET ELSE S.LINENET END) AS amount
+      FROM ${TP("STLINE")} S
+      JOIN ${T("ITEMS")} I ON I.LOGICALREF = S.STOCKREF
+      JOIN ${T("CLCARD")} C ON C.LOGICALREF = S.CLIENTREF
+      WHERE S.TRCODE IN (1,6) AND S.LINETYPE = 0 AND S.CANCELLED = 0 AND S.INVOICEREF > 0
+        AND S.DATE_ >= @from AND S.DATE_ < DATEADD(day, 1, @to)
+      GROUP BY CAST(S.DATE_ AS date), C.DEFINITION_, I.CODE`,
   };
 }
 
@@ -62,6 +73,14 @@ function mikro() {
     borclar: `SELECT cha_kod AS code, CAST(cha_tarihi AS date) AS d, SUM(cha_meblag) AS amt
       FROM CARI_HESAP_HAREKETLERI WHERE cha_iptal = 0 AND cha_cari_cins = 0 AND cha_tip = 0 AND cha_tarihi >= @since
       GROUP BY cha_kod, CAST(cha_tarihi AS date)`,
+    // Faturalanmış normal girişler alış faturasıdır.
+    alislar: `SELECT CAST(H.sth_tarih AS date) AS d, C.cari_unvan1 AS supp, H.sth_stok_kod AS prod,
+        SUM(H.sth_miktar) AS qty, SUM(H.sth_tutar - H.sth_iskonto1 - H.sth_iskonto2 - H.sth_iskonto3 - H.sth_iskonto4 - H.sth_iskonto5 - H.sth_iskonto6) AS amount
+      FROM STOK_HAREKETLERI H JOIN CARI_HESAPLAR C ON C.cari_kod = H.sth_cari_kodu
+      WHERE H.sth_iptal = 0 AND H.sth_tip = 0 AND H.sth_normal_iade = 0
+        AND H.sth_fat_uid <> '00000000-0000-0000-0000-000000000000'
+        AND H.sth_tarih >= @from AND H.sth_tarih < DATEADD(day, 1, @to)
+      GROUP BY CAST(H.sth_tarih AS date), C.cari_unvan1, H.sth_stok_kod`,
   };
 }
 
@@ -80,6 +99,13 @@ function netsis() {
     bakiyeler: `SELECT CARI_KOD AS code, SUM(ISNULL(BORC,0) - ISNULL(ALACAK,0)) AS bal FROM TBLCAHAR GROUP BY CARI_KOD`,
     borclar: `SELECT CARI_KOD AS code, CAST(TARIH AS date) AS d, SUM(BORC) AS amt
       FROM TBLCAHAR WHERE ISNULL(BORC,0) > 0 AND TARIH >= @since GROUP BY CARI_KOD, CAST(TARIH AS date)`,
+    // STHAR_FTIRSIP '2' alış faturası; GCKOD 'G' giriş.
+    alislar: `SELECT CAST(H.STHAR_TARIH AS date) AS d, C.CARI_ISIM AS supp, H.STOK_KODU AS prod,
+        SUM(H.STHAR_GCMIK) AS qty, SUM(H.STHAR_NF * H.STHAR_GCMIK) AS amount
+      FROM TBLSTHAR H JOIN TBLCASABIT C ON C.CARI_KOD = H.STHAR_CARIKOD
+      WHERE H.STHAR_GCKOD = 'G' AND H.STHAR_FTIRSIP = '2'
+        AND H.STHAR_TARIH >= @from AND H.STHAR_TARIH < DATEADD(day, 1, @to)
+      GROUP BY CAST(H.STHAR_TARIH AS date), C.CARI_ISIM, H.STOK_KODU`,
   };
 }
 

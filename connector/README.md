@@ -9,6 +9,7 @@ Logo (Tiger, Go3), Mikro ve Netsis veritabanlarından **salt okunur** sorgularla
 | Stok kartları | Logo `ITEMS`, Mikro `STOKLAR`, Netsis `TBLSTSABIT` | Her eşitlemede |
 | Cari kartlar, kanal, bakiye ve yaşlandırma | Logo `CLCARD` + `CLFLINE`, Mikro `CARI_HESAPLAR` + `CARI_HESAP_HAREKETLERI`, Netsis `TBLCASABIT` + `TBLCAHAR` | Her eşitlemede |
 | Satış faturası satırları (günlük, cari ve ürün bazında net tutar) | Logo `STLINE`, Mikro `STOK_HAREKETLERI`, Netsis `TBLSTHAR` | İlk kurulumda son 400 gün, sonra her seferinde son 45 gün |
+| Alış faturası satırları (tedarikçi, ürün, miktar, net tutar) | Logo `STLINE` (TRCODE 1, 6), Mikro `STOK_HAREKETLERI` (sth_tip 0), Netsis `TBLSTHAR` (giriş faturası) | Satışlarla aynı |
 
 Yaşlandırma: ERP'lerde açık kalem eşleştirmesi her zaman tutulmadığı için ödemelerin en eski borçları kapattığı varsayılır ve kalan bakiye en yeni borç kayıtlarına dağıtılır.
 
@@ -32,7 +33,7 @@ Yaşlandırma: ERP'lerde açık kalem eşleştirmesi her zaman tutulmadığı i�
 | `kanalEslestirme` | ERP'deki cari özel kodu / grup kodunu Pusula kanalına eşler: `{"ZNC": "zincir", "HRC": "horeca"}`. Kodun başı eşleşmesi yeterlidir. |
 | `varsayilanKanal` | Eşleşmeyen cariler için kanal (`zincir`, `yerel`, `horeca`). |
 | `ilkYuklemeGun` / `artimliGun` | İlk yüklemede ve sonraki eşitlemelerde kaç gün geriye gidileceği. |
-| `sorgular` | Herhangi bir varsayılan sorguyu değiştirmek için: `musteriler`, `urunler`, `satislar`, `bakiyeler`, `borclar`. Sütun adları `src/adapters.mjs` başındaki açıklamadaki gibi olmalıdır. |
+| `sorgular` | Herhangi bir varsayılan sorguyu değiştirmek için: `musteriler`, `urunler`, `satislar`, `alislar`, `bakiyeler`, `borclar`. Sütun adları `src/adapters.mjs` başındaki açıklamadaki gibi olmalıdır. |
 
 ## Doğrulama notu
 

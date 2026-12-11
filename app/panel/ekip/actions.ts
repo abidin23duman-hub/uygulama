@@ -13,7 +13,7 @@ const INVITE_DAYS = 7;
 
 const Invite = z.object({
   email: z.string().trim().toLowerCase().email("Geçerli bir e-posta girin"),
-  role: z.enum(["owner", "manager", "viewer"]),
+  role: z.enum(["owner", "manager", "viewer", "field"]),
 });
 
 export async function createInvite(_: InviteState, form: FormData): Promise<InviteState> {
@@ -52,7 +52,7 @@ export async function revokeInvite(form: FormData) {
 
 export async function changeRole(form: FormData) {
   const ctx = await requireCtx();
-  const userId = String(form.get("userId")), role = z.enum(["owner", "manager", "viewer"]).safeParse(form.get("role"));
+  const userId = String(form.get("userId")), role = z.enum(["owner", "manager", "viewer", "field"]).safeParse(form.get("role"));
   if (ctx.role !== "owner" || userId === ctx.user.id || !role.success) return;
   await db.update(s.memberships).set({ role: role.data }).where(and(eq(s.memberships.tenantId, ctx.tenant.id), eq(s.memberships.userId, userId)));
   revalidatePath("/panel/ekip");

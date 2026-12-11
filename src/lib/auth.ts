@@ -58,3 +58,5 @@ export async function isMember(userId: string, tenantId: string) {
 }
 
 export const canImport = (r: Role) => r === "owner" || r === "manager";
+/** Rakip fiyatı girişi: izleyici dışındaki herkes. */
+export const canEnterPrices = (r: Role) => r !== "viewer";

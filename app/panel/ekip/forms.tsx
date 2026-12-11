@@ -12,6 +12,7 @@ export function InviteForm({ canOwner }: { canOwner: boolean }) {
         <label>Rol<select id="inv-role" name="role" key={state.role ?? "viewer"} defaultValue={state.role ?? "viewer"}>
           {canOwner && <option value="owner">Sahip</option>}
           <option value="manager">Yönetici</option>
+          <option value="field">Saha personeli</option>
           <option value="viewer">İzleyici</option>
         </select></label>
       </div>
@@ -36,6 +37,7 @@ export function RoleSelect({ userId, role, action }: { userId: string; role: str
       <select key={role} name="role" defaultValue={role} aria-label="Rol" onChange={(e) => e.currentTarget.form?.requestSubmit()}>
         <option value="owner">Sahip</option>
         <option value="manager">Yönetici</option>
+        <option value="field">Saha personeli</option>
         <option value="viewer">İzleyici</option>
       </select>
     </form>

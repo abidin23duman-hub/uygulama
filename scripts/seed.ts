@@ -126,6 +126,29 @@ async function main() {
       }
     });
     await db.insert(s.stockLots).values(lots);
+    // Alış faturaları (tedarikçi fiyat değişimleri için) ve sahadan girilmiş rakip fiyatları
+    const purch: (typeof s.purchases.$inferInsert)[] = [];
+    prods.forEach((p, pi) => {
+      let unit = p.unitCost * (0.9 + 0.05 * r());
+      const sup = SUP[pi % SUP.length];
+      for (let d = 120; d >= 3; d -= 6 + Math.floor(r() * 6)) {
+        if (r() < 0.25) unit *= 1 + (r() - 0.2) * 0.12; // ara sıra zam veya indirim
+        const qty = Math.round(50 + r() * 400);
+        purch.push({ tenantId: tid, date: addDays(today, -d), supplier: sup, productId: p.id, qty, amount: Math.round(qty * unit * 100) / 100 });
+      }
+    });
+    await db.insert(s.purchases).values(purch);
+    const RAKIP = ["Anadolu Toptan", "Ege Gıda Dağıtım", "Kardeşler Toptan"];
+    const owner = users.find((u) => u.email === "patron@pusula.demo")!;
+    const cp: (typeof s.competitorPrices.$inferInsert)[] = [];
+    prods.forEach((p) => {
+      const bias = 0.93 + r() * 0.12;
+      for (const rk of RAKIP) {
+        if (r() < 0.35) continue;
+        for (let k = 0; k < 2; k++) cp.push({ tenantId: tid, productId: p.id, competitor: rk, store: custs[Math.floor(r() * custs.length)].name, price: Math.round(p.unitPrice * bias * (0.97 + r() * 0.06) * 100) / 100, observedOn: addDays(today, -Math.floor(r() * 28)), enteredBy: owner.id });
+      }
+    });
+    if (cp.length) await db.insert(s.competitorPrices).values(cp);
     console.log(`${t.name}: ${rows.length} satış satırı`);
   }
   console.log("Hazır. Giriş: patron@pusula.demo / demo1234");

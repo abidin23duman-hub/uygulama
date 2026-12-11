@@ -45,6 +45,7 @@ test("eşitleme turu: kartlar, yaşlandırma ve parça parça satış gönderimi
     if (sql.includes("SPECODE")) return [{ code: "C1", name: "Market A", grp: "ZNC" }];
     if (sql.includes("SUM(CASE WHEN L.SIGN")) return [{ code: "C1", bal: 500 }];
     if (sql.includes("L.SIGN = 0")) return [{ code: "C1", d: new Date("2026-12-05T00:00:00Z"), amt: 500 }];
+    if (sql.includes("TRCODE IN (1,6)")) return [{ d: new Date(p.from + "T00:00:00Z"), supp: "Toros Yağ", prod: "S1", qty: 10, amount: 4000 }];
     if (sql.includes("STLINE")) return [{ d: new Date(p.from + "T00:00:00Z"), cust: "C1", prod: "S1", amount: 100.456 }, { d: new Date(p.from + "T00:00:00Z"), cust: "C1", prod: "S1", amount: 0 }];
     throw new Error("beklenmeyen sorgu");
   };
@@ -61,4 +62,7 @@ test("eşitleme turu: kartlar, yaşlandırma ve parça parça satış gönderimi
   assert.equal(sales[0][1].rows.length, 1); // sıfır tutar atlandı
   assert.equal(sent.find(([e]) => e === "products")[1].rows[0].code, "S1");
   assert.equal(state.ilkYuklemeTamam, true);
+  const pur = sent.filter(([e]) => e === "purchases");
+  assert.equal(pur.length, 2);
+  assert.deepEqual(pur[0][1].rows[0], { date: "2026-10-12", supplier: "Toros Yağ", productCode: "S1", qty: 10, amount: 4000 });
 });

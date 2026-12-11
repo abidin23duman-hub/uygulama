@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="isokur.xsl"?>
+<Tarih_Date Tarih="11.12.2026" Date="12/11/2026"  Bulten_No="2026/235" >
+	<Currency CrossOrder="0" Kod="USD" CurrencyCode="USD">
+			<Unit>1</Unit>
+			<Isim>ABD DOLARI</Isim>
+			<CurrencyName>US DOLLAR</CurrencyName>
+			<ForexBuying>42.7012</ForexBuying>
+			<ForexSelling>42.7781</ForexSelling>
+			<BanknoteBuying>42.6713</BanknoteBuying>
+			<BanknoteSelling>42.8423</BanknoteSelling>
+			<CrossRateUSD/>
+			<CrossRateOther/>
+	</Currency>
+	<Currency CrossOrder="9" Kod="EUR" CurrencyCode="EUR">
+			<Unit>1</Unit>
+			<Isim>EURO</Isim>
+			<CurrencyName>EURO</CurrencyName>
+			<ForexBuying>49.8120</ForexBuying>
+			<ForexSelling>49.9017</ForexSelling>
+			<BanknoteBuying>49.7771</BanknoteBuying>
+			<BanknoteSelling>49.9766</BanknoteSelling>
+			<CrossRateUSD/>
+			<CrossRateOther>1.1666</CrossRateOther>
+	</Currency>
+	<Currency CrossOrder="13" Kod="JPY" CurrencyCode="JPY">
+			<Unit>100</Unit>
+			<Isim>JAPON YENİ</Isim>
+			<CurrencyName>JAPENESE YEN</CurrencyName>
+			<ForexBuying>27.4567</ForexBuying>
+			<ForexSelling>27.6384</ForexSelling>
+			<BanknoteBuying>27.3712</BanknoteBuying>
+			<BanknoteSelling>27.7392</BanknoteSelling>
+			<CrossRateUSD>155.52</CrossRateUSD>
+			<CrossRateOther/>
+	</Currency>
+	<Currency CrossOrder="18" Kod="XDR" CurrencyCode="XDR">
+			<Unit>1</Unit>
+			<Isim>ÖZEL ÇEKME HAKKI (SDR)                            </Isim>
+			<CurrencyName>SPECIAL DRAWING RIGHT (SDR)                       </CurrencyName>
+			<ForexBuying>57.9111</ForexBuying>
+			<ForexSelling></ForexSelling>
+			<BanknoteBuying></BanknoteBuying>
+			<BanknoteSelling></BanknoteSelling>
+	</Currency>
+</Tarih_Date>
