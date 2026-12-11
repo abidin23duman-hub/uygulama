@@ -8,7 +8,7 @@ Gıda distribütörleri ve toptancılar için çoklu firmalı (multi-tenant) gü
 - **Satış:** 45 günlük günlük ciro, kanal kırılımı (zincir, yerel market, HoReCa), ürün ve müşteri sıralamaları, brüt marj
 - **Finans:** 30 günlük nakit akış tahmini, alacak yaşlandırma ve DSO, çek/senet ve ödeme takvimi, kredi limit doluluğu
 - **Stok:** stok değeri ve stok günü, son kullanma tarihi yaklaşan partiler
-- **Veri kaynakları:** Excel (.xlsx) ve CSV yükleme, yükleme geçmişi, firma kullanıcıları
+- **Veri kaynakları:** Logo, Mikro ve Netsis bağlantıları (bağlayıcı ajan + API anahtarı), Excel (.xlsx) ve CSV yükleme, eşitleme ve yükleme geçmişi, firma kullanıcıları
 - **Çoklu firma ve roller:** her sorgu oturumdaki firmayla sınırlıdır; roller sahip, yönetici, izleyici (izleyici veri yükleyemez)
 
 ## Teknoloji
@@ -38,16 +38,32 @@ Demo girişleri (şifre hepsinde `demo1234`):
 
 İlk satır başlık olmalı. Zorunlu sütunlar `tarih`, `kanal`, `tutar`; isteğe bağlı `müşteri`, `ürün`, `maliyet`. Tarih `YYYY-AA-GG` veya `GG.AA.YYYY`; tutarlar `1.234,56` veya `1234.56` yazılabilir. Dosyadaki günlerin eski kayıtları yenileriyle değiştirilir, aynı dosyanın iki kez yüklenmesi çift saymaz. Şablon panelden indirilebilir.
 
+## ERP bağlantıları
+
+ERP veritabanları genellikle müşterinin kendi sunucusundadır. Bu yüzden `connector/` klasöründeki **Pusula Bağlayıcı** müşterinin sunucusuna kurulur, veriyi salt okunur sorgularla okur ve firmaya özel API anahtarıyla aşağıdaki uçlara gönderir. Kurulum için [connector/README.md](connector/README.md).
+
+| Uç | Açıklama |
+| --- | --- |
+| `GET /api/v1/ping` | Anahtar testi, firma adını döner |
+| `POST /api/v1/products` | Stok kartları (kodla güncellenir) |
+| `POST /api/v1/customers` | Cari kartlar, kanal, yaşlandırma |
+| `POST /api/v1/sales` | `from`–`to` aralığındaki satışları değiştirir |
+| `POST /api/v1/cash_accounts` | Kasa ve banka bakiyeleri |
+| `POST /api/v1/rapor` | Bağlayıcının ERP tarafındaki hatalarını bildirir |
+
+Anahtarlar veritabanında yalnızca SHA-256 özeti olarak saklanır ve oluşturulduklarında bir kez gösterilir. Her istek anahtarın ait olduğu firmayla sınırlıdır.
+
 ## Testler
 
 ```bash
-npm test        # birim testleri (içe aktarma ayrıştırıcı, tahmin hesapları)
-npm run lint    # TypeScript kontrolü
+npm test                     # birim testleri (içe aktarma ayrıştırıcı, tahmin hesapları)
+cd connector && npm test     # bağlayıcı testleri (yaşlandırma, kanal eşleştirme, eşitleme turu)
+npm run lint                 # TypeScript kontrolü
 ```
 
 ## Yol haritası
 
-1. Logo, Mikro ve Netsis için otomatik eşitleme (yerel ajan veya ERP veritabanından salt okunur görünüm)
+1. Bağlayıcı: kasa/banka, çek/senet ve stok partisi (SKT) sorguları; Windows kurulum paketi
 2. Kasa/banka, cari ve çek/senet için dosya yükleme şablonları
 3. Operasyon (OTIF, araç doluluğu, saha satış) ve Piyasa (TCMB kurları, tedarikçi ve rakip fiyatları) ekranları
 4. Firma yönetimi: kullanıcı davet, şifre sıfırlama, hedef girişi

@@ -1,0 +1,16 @@
+{
+  "name": "pusula-baglayici",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Logo, Mikro ve Netsis verilerini Pusula paneline gönderen bağlayıcı",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "pusula-baglayici": "src/index.mjs" },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "once": "node src/index.mjs --once",
+    "test-baglanti": "node src/index.mjs --test",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": { "mssql": "12.8.4" }
+}
