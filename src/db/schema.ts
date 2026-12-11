@@ -1,5 +1,5 @@
 import {
-  pgTable, uuid, text, timestamp, numeric, date, integer, bigserial, primaryKey, uniqueIndex, index, pgEnum,
+  pgTable, uuid, text, timestamp, numeric, date, integer, bigserial, primaryKey, uniqueIndex, index, pgEnum, jsonb, boolean,
 } from "drizzle-orm/pg-core";
 
 const money = (name: string) => numeric(name, { precision: 16, scale: 2, mode: "number" });
@@ -37,6 +37,7 @@ export const customers = pgTable("customers", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
+  externalCode: text("external_code"), // ERP cari kodu
   channel: channelEnum("channel").notNull(),
   creditLimit: money("credit_limit").notNull().default(0),
   // Alacak yaşlandırma kovaları (TL)
@@ -44,15 +45,16 @@ export const customers = pgTable("customers", {
   due31to60: money("due_31_60").notNull().default(0),
   due61to90: money("due_61_90").notNull().default(0),
   due90plus: money("due_90_plus").notNull().default(0),
-}, (t) => [uniqueIndex("customers_tenant_name").on(t.tenantId, t.name)]);
+}, (t) => [uniqueIndex("customers_tenant_name").on(t.tenantId, t.name), uniqueIndex("customers_tenant_code").on(t.tenantId, t.externalCode)]);
 
 export const products = pgTable("products", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
+  externalCode: text("external_code"), // ERP stok kodu
   unitPrice: money("unit_price").notNull(),
   unitCost: money("unit_cost").notNull(),
-}, (t) => [uniqueIndex("products_tenant_name").on(t.tenantId, t.name)]);
+}, (t) => [uniqueIndex("products_tenant_name").on(t.tenantId, t.name), uniqueIndex("products_tenant_code").on(t.tenantId, t.externalCode)]);
 
 /** Satış satırları. ERP'den veya dosyadan gelen günlük toplamlar ya da fatura satırları. */
 export const sales = pgTable("sales", {
@@ -117,5 +119,34 @@ export const imports = pgTable("imports", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const erpEnum = pgEnum("erp", ["logo", "mikro", "netsis"]);
+
+/** Firmanın ERP bağlantısı. Bağlayıcı ajan bu kaydın API anahtarıyla veri gönderir. */
+export const connectors = pgTable("connectors", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  erp: erpEnum("erp").notNull(),
+  name: text("name").notNull(),
+  settings: jsonb("settings").$type<Record<string, string>>().notNull().default({}),
+  keyPrefix: text("key_prefix").notNull(),
+  keyHash: text("key_hash").notNull().unique(), // sha256(anahtar); anahtarın kendisi saklanmaz
+  lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
+  lastSyncAt: timestamp("last_sync_at", { withTimezone: true }),
+  lastError: text("last_error"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("connectors_tenant").on(t.tenantId)]);
+
+export const syncRuns = pgTable("sync_runs", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  connectorId: uuid("connector_id").notNull().references(() => connectors.id, { onDelete: "cascade" }),
+  entity: text("entity").notNull(),
+  rows: integer("rows").notNull(),
+  ok: boolean("ok").notNull(),
+  message: text("message"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("sync_runs_connector").on(t.connectorId, t.createdAt)]);
+
+export type Erp = (typeof erpEnum.enumValues)[number];
 export type Channel = (typeof channelEnum.enumValues)[number];
 export type Role = (typeof roleEnum.enumValues)[number];

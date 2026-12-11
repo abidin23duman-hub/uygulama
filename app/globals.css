@@ -96,3 +96,10 @@ a{color:inherit}
 .ph h1{font-size:clamp(26px,3vw,34px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
 .ph .sub{color:var(--mute);font-size:14px;margin-top:4px}
 .mb{margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fgrid label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.fgrid input,.fgrid select{border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;background:var(--bg);width:100%}
+.keybox{border:1px solid var(--ok);border-radius:10px;padding:14px;display:grid;gap:8px;background:var(--panel)}
+.keybox code{overflow-wrap:anywhere;font-size:14px}
+.keybox pre{margin:0;overflow-x:auto;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.int .acts form{display:inline}

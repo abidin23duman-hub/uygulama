@@ -1,0 +1,20 @@
+{
+  "apiUrl": "https://panel.ornek.com",
+  "apiKey": "psk_...",
+  "erp": "logo",
+  "sql": {
+    "server": "localhost",
+    "port": 1433,
+    "database": "LOGODB",
+    "user": "pusula_okuma",
+    "password": "SIFRE",
+    "options": { "encrypt": false, "trustServerCertificate": true }
+  },
+  "logo": { "firma": "001", "donem": "01" },
+  "kanalEslestirme": { "ZNC": "zincir", "ZINCIR": "zincir", "HRC": "horeca", "HORECA": "horeca" },
+  "varsayilanKanal": "yerel",
+  "ilkYuklemeGun": 400,
+  "artimliGun": 45,
+  "aralikDakika": 60,
+  "sorgular": {}
+}

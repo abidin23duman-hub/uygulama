@@ -4,3 +4,5 @@ node_modules
 .env.local
 *.tsbuildinfo
 next-env.d.ts
+connector/config.json
+connector/durum.json
