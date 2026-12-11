@@ -147,6 +147,19 @@ export const syncRuns = pgTable("sync_runs", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("sync_runs_connector").on(t.connectorId, t.createdAt)]);
 
+/** Firmaya kullanıcı daveti. Bağlantıdaki belirteç yalnızca özet olarak saklanır, tek kullanımlıktır. */
+export const invites = pgTable("invites", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  email: text("email").notNull(),
+  role: roleEnum("role").notNull(),
+  tokenHash: text("token_hash").notNull().unique(),
+  invitedBy: uuid("invited_by").references(() => users.id, { onDelete: "set null" }),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  acceptedAt: timestamp("accepted_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("invites_tenant").on(t.tenantId)]);
+
 export type Erp = (typeof erpEnum.enumValues)[number];
 export type Channel = (typeof channelEnum.enumValues)[number];
 export type Role = (typeof roleEnum.enumValues)[number];

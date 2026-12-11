@@ -12,7 +12,6 @@ import { ConnectorItem, NewConnector, type ConnectorRow } from "./connectors";
 
 export const metadata: Metadata = { title: "Veri kaynakları" };
 
-const ROLE = { owner: "Sahip", manager: "Yönetici", viewer: "İzleyici" } as const;
 const when = (d: Date | null) => (d ? d.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", dateStyle: "short", timeStyle: "short" }) : null);
 const ENTITY: Record<string, string> = { products: "Stok kartları", customers: "Cari kartlar ve bakiyeler", sales: "Satışlar", cash_accounts: "Kasa ve banka",
   "ajan:sql-baglanti": "Bağlayıcı: SQL bağlantısı", "ajan:urunler": "Bağlayıcı: stok kartı sorgusu", "ajan:cariler": "Bağlayıcı: cari sorgusu", "ajan:satislar": "Bağlayıcı: satış sorgusu" };
@@ -20,8 +19,8 @@ const ENTITY: Record<string, string> = { products: "Stok kartları", customers: 
 export default async function Data() {
   const ctx = await requireCtx();
   const tid = ctx.tenant.id;
-  const [history, people, conns, runs] = await Promise.all([
-    q.importHistory(tid), q.members(tid),
+  const [history, conns, runs] = await Promise.all([
+    q.importHistory(tid),
     db.select().from(schema.connectors).where(eq(schema.connectors.tenantId, tid)).orderBy(schema.connectors.createdAt),
     db.select().from(schema.syncRuns).where(eq(schema.syncRuns.tenantId, tid)).orderBy(desc(schema.syncRuns.createdAt)).limit(12),
   ]);
@@ -31,7 +30,7 @@ export default async function Data() {
   const canEdit = canImport(ctx.role);
   return (
     <>
-      <PageHead title="Veri kaynakları" sub="Dosya yükleme, ERP bağlantıları ve kullanıcılar" />
+      <PageHead title="Veri kaynakları" sub="ERP bağlantıları ve dosya yükleme" />
       <div className="r11">
         <Card title="Satış verisi yükle" note="Zorunlu sütunlar: tarih, kanal (Zincir market, Yerel market, HoReCa), tutar. İsteğe bağlı: müşteri, ürün, maliyet. Dosyadaki günlerin eski kayıtları yenileriyle değiştirilir.">
           <ImportForm allowed={canImport(ctx.role)} />
@@ -50,9 +49,6 @@ export default async function Data() {
             rows={runs.map((r) => [when(r.createdAt), ENTITY[r.entity] ?? r.entity.replace("ajan:", "Bağlayıcı: "), int(r.rows), r.ok ? <Chip key="o" kind="ok">Başarılı</Chip> : <span key="e" title={r.message ?? ""}><Chip kind="bad">Hata</Chip> <span className="hint">{r.message}</span></span>])} />
         </Card>
       </div>
-      <Card title="Bu firmanın kullanıcıları" note="Her kullanıcı yalnızca üyesi olduğu firmaların verisini görür.">
-        <Table stack cols={[{ head: "Ad" }, { head: "E-posta" }, { head: "Rol" }]} rows={people.map((p) => [p.name, p.email, ROLE[p.role]])} />
-      </Card>
     </>
   );
 }

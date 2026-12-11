@@ -9,6 +9,8 @@ Gıda distribütörleri ve toptancılar için çoklu firmalı (multi-tenant) gü
 - **Finans:** 30 günlük nakit akış tahmini, alacak yaşlandırma ve DSO, çek/senet ve ödeme takvimi, kredi limit doluluğu
 - **Stok:** stok değeri ve stok günü, son kullanma tarihi yaklaşan partiler
 - **Veri kaynakları:** Logo, Mikro ve Netsis bağlantıları (bağlayıcı ajan + API anahtarı), Excel (.xlsx) ve CSV yükleme, eşitleme ve yükleme geçmişi, firma kullanıcıları
+- **Hedefler:** aylık ciro hedefi girişi, geçen yıl ve gerçekleşen karşılaştırması, büyüme oranıyla toplu doldurma
+- **Ekip:** davet bağlantısıyla kullanıcı ekleme (7 gün geçerli, tek kullanımlık), rol değiştirme, kullanıcı çıkarma
 - **Çoklu firma ve roller:** her sorgu oturumdaki firmayla sınırlıdır; roller sahip, yönetici, izleyici (izleyici veri yükleyemez)
 
 ## Teknoloji
@@ -66,6 +68,6 @@ npm run lint                 # TypeScript kontrolü
 1. Bağlayıcı: kasa/banka, çek/senet ve stok partisi (SKT) sorguları; Windows kurulum paketi
 2. Kasa/banka, cari ve çek/senet için dosya yükleme şablonları
 3. Operasyon (OTIF, araç doluluğu, saha satış) ve Piyasa (TCMB kurları, tedarikçi ve rakip fiyatları) ekranları
-4. Firma yönetimi: kullanıcı davet, şifre sıfırlama, hedef girişi
+4. Davetlerin e-postayla otomatik gönderimi, şifre sıfırlama, kanal bazında hedef
 5. Abonelik ve faturalama (iyzico veya PayTR), KVKK metinleri, denetim kaydı
 6. Sabah özeti e-postası ve WhatsApp bildirimi

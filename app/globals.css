@@ -103,3 +103,9 @@ a{color:inherit}
 .keybox code{overflow-wrap:anywhere;font-size:14px}
 .keybox pre{margin:0;overflow-x:auto;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 .int .acts form{display:inline}
+.authbox{background:var(--bg);border-radius:14px;padding:28px;width:min(420px,100%);display:grid;gap:14px}
+.authbox h1{margin:0;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.authbox label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.authbox input{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;background:var(--bg)}
+.num-in{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;background:var(--bg);text-align:right;width:150px;font-variant-numeric:tabular-nums}
+table.mid td{vertical-align:middle}
