@@ -31,7 +31,7 @@ async function main() {
   const owner = users.find((u) => u.email === "patron@pusula.demo")!;
 
   for (const t of TEN) {
-    const [tenant] = await db.insert(s.tenants).values({ slug: t.slug, name: t.name, city: t.city, erp: t.erp, plan: t.plan, sector: t.sector, demoData: true }).returning();
+    const [tenant] = await db.insert(s.tenants).values({ slug: t.slug, name: t.name, city: t.city, erp: t.erp, plan: t.plan, sector: t.sector, demoData: true, billingStatus: "active", paidUntil: new Date(Date.now() + 3650 * 864e5) }).returning();
     for (const u of USERS) if (u.tenants.includes(t.slug)) await db.insert(s.memberships).values({ userId: users.find((x) => x.email === u.email)!.id, tenantId: tenant.id, role: u.role });
     const res = await generateDemo(tenant.id, SECTORS[t.sector], { base: t.base, seed: t.seed, growth: t.growth, products: t.prods, userId: owner.id });
     console.log(`${t.name} (${SECTORS[t.sector].label}): ${res.sales} satış satırı`);

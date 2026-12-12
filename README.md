@@ -69,6 +69,28 @@ ERP veritabanları genellikle müşterinin kendi sunucusundadır. Bu yüzden `co
 
 Anahtarlar veritabanında yalnızca SHA-256 özeti olarak saklanır ve oluşturulduklarında bir kez gösterilir. Her istek anahtarın ait olduğu firmayla sınırlıdır.
 
+## Abonelik ve ödeme (iyzico)
+
+Her firma açıldığında 14 günlük deneme başlar (`TRIAL_DAYS`). Deneme veya ödenmiş dönem bitince panel kapanır ve yalnızca **Abonelik** sayfası açılır; veriler silinmez. Yenileme ödemesi alınamazsa 3 gün ek süre tanınır. Erişim kuralı `src/lib/billing.ts` içindeki `accessOf()`.
+
+Planlar ve fiyatlar `src/lib/plans.ts` içinde; fiyatlar `PLAN_BASLANGIC_TL`, `PLAN_PROFESYONEL_TL`, `PLAN_KURUMSAL_TL` ile değiştirilebilir (varsayılan 2.500 / 6.000 / 12.000 ₺, aylık, KDV hariç).
+
+Kurulum:
+
+1. iyzico merchant panelinden (önce sandbox: https://sandbox-merchant.iyzipay.com) API ve gizli anahtarı alın, `.env`'ye `IYZICO_API_KEY`, `IYZICO_SECRET_KEY` yazın. Canlıda `IYZICO_BASE_URL=https://api.iyzipay.com`.
+2. Abonelik ürününü ve planları oluşturun, çıkan kodları `.env`'ye yazın:
+   ```bash
+   npx tsx scripts/iyzico-kurulum.ts
+   ```
+3. `PUBLIC_URL`'i ayarlayın (iyzico ödeme sonrası `PUBLIC_URL/api/odeme/iyzico/donus` adresine döner).
+4. Merchant panelinde bildirim (webhook) adresi olarak `PUBLIC_URL/api/odeme/iyzico/bildirim` girin. İmza doğrulaması için iyzico'dan imza özelliğini açtırıp `IYZICO_MERCHANT_ID` yazın. Bildirim içeriğine tek başına güvenilmez; abonelik durumu her bildirimde iyzico'dan sorgulanır.
+
+Anahtar yokken geliştirme ortamında (veya `BILLING_TEST_MODE=1` ile) ödeme adımı taklit edilir: "Ödemeye geç" bir test onay sayfası açar. Canlıda anahtar yoksa abonelik başlatılamaz.
+
+Mobil uygulamada (Kullanıcı Ajanı'nda `PusulaApp` işareti varsa) fiyat, plan, ödeme düğmesi ve abonelik bağlantısı gösterilmez; abonelik yalnızca web'den yönetilir.
+
+PayTR alternatifi: `src/lib/iyzico.ts` ile aynı arayüzde (ödeme formu başlatma, dönüş doğrulama, bildirim) bir sağlayıcı eklenerek bağlanabilir; şu an yalnızca iyzico var.
+
 ## Testler
 
 ```bash
@@ -83,5 +105,5 @@ npm run lint                 # TypeScript kontrolü
 2. Kasa/banka, cari ve çek/senet için dosya yükleme şablonları
 3. Operasyon ekranı (OTIF, araç doluluğu, saha satış)
 4. Davetlerin e-postayla otomatik gönderimi, şifre sıfırlama, kanal bazında hedef
-5. Abonelik ve faturalama (iyzico veya PayTR), KVKK metinleri, denetim kaydı
+5. e-Fatura/e-Arşiv entegrasyonu, plan yükseltme, KVKK metinleri, denetim kaydı
 6. Sabah özeti e-postası ve WhatsApp bildirimi

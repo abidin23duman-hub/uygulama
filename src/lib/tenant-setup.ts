@@ -5,6 +5,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { clearBusinessData, generateDemo } from "./demo-data";
 import { SECTOR_IDS, SECTORS, type SectorId } from "./sectors";
+import { trialDays } from "./plans";
 
 export const FirmFields = z.object({
   firm: z.string().trim().min(2, "Firma adı en az 2 karakter olmalı").max(80, "Firma adı çok uzun"),
@@ -19,7 +20,7 @@ const slugify = (v: string) =>
 /** Yeni firma açar, kullanıcıyı sahibi yapar; istenirse sektöre uygun örnek veriyi yükler. */
 export async function createTenant(o: { name: string; city: string | null; sector: SectorId; ownerId: string; demo: boolean }) {
   const [t] = await db.insert(s.tenants).values({
-    name: o.name, city: o.city, sector: o.sector, slug: `${slugify(o.name)}-${randomBytes(3).toString("hex")}`,
+    name: o.name, city: o.city, sector: o.sector, trialEndsAt: new Date(Date.now() + trialDays() * 864e5), slug: `${slugify(o.name)}-${randomBytes(3).toString("hex")}`,
   }).returning({ id: s.tenants.id });
   await db.insert(s.memberships).values({ userId: o.ownerId, tenantId: t.id, role: "owner" });
   if (o.demo) await loadDemo(t.id, o.sector, o.ownerId);
