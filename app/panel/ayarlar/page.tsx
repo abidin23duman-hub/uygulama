@@ -4,12 +4,12 @@ import { channelsFor, channelWord, sectorOf } from "@/lib/sectors";
 import { Card } from "@/components/ui";
 import { PageHead } from "@/components/header";
 import { demoData } from "./actions";
-import { FirmForm, NewFirmForm } from "./forms";
+import { DeleteFirmForm, FirmForm, NewFirmForm } from "./forms";
 
 export const metadata: Metadata = { title: "Firma ayarları" };
 
 export default async function Settings() {
-  const ctx = await requireCtx();
+  const ctx = await requireCtx({ allowLocked: true });
   const sec = sectorOf(ctx.tenant.sector), owner = ctx.role === "owner";
   const mods = [
     sec.modules.skt && `${sec.sktLabel} takibi`,
@@ -43,6 +43,11 @@ export default async function Settings() {
       <Card title="Yeni firma ekle" note="Birden çok şirketiniz veya şubeniz ayrı firma olarak yönetiliyorsa. Yeni firmanın sahibi siz olursunuz; üstteki firma seçicisinden geçiş yaparsınız.">
         <NewFirmForm />
       </Card>
+      {owner && (
+        <Card title="Firmayı sil" className="mt" note="Firma ve tüm verileri (satışlar, müşteriler, stok, finans, piyasa kayıtları, ERP bağlantıları, davetler ve kullanıcı üyelikleri) kalıcı olarak silinir; varsa abonelik iptal edilir. Bu işlem geri alınamaz. Kullanıcı hesapları silinmez, yalnızca bu firmadan çıkarılır.">
+          <DeleteFirmForm name={ctx.tenant.name} />
+        </Card>
+      )}
     </>
   );
 }

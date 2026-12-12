@@ -44,8 +44,8 @@ npx cap sync                                      # ayarları android/ ve ios/ p
 4. Aynı menüden **Android App Bundle (.aab)**, `release` derlemesini üretin.
 5. [Play Console](https://play.google.com/console)'da uygulama oluşturun ve şunları doldurun:
    - Uygulama erişimi: inceleme ekibi için bir demo hesabı verin (ör. örnek verili, aboneliği aktif bir firma).
-   - Veri güvenliği formu: toplanan veriler (e-posta, ad, firma verileri); şifreli aktarım (HTTPS); hesap silme yöntemi (uygulama içi ve web bağlantısı zorunlu; **panelde henüz yok, yayından önce eklenmeli**).
-   - Gizlilik politikası adresi, içerik derecelendirmesi, hedef kitle (18+, iş).
+   - Veri güvenliği formu: toplanan veriler (e-posta, ad, firma verileri); şifreli aktarım (HTTPS); hesap silme yöntemi: uygulama içinde **Hesabım > Hesabı sil**, web bağlantısı olarak `PUSULA_URL/hesap-silme`.
+   - Gizlilik politikası adresi (`PUSULA_URL/gizlilik`), içerik derecelendirmesi, hedef kitle (18+, iş).
    - Ödemeler: "Uygulamada satın alma yok".
 6. Önce **Dahili test**, sonra **Kapalı test** kanalına yükleyin. 2023 sonrasında açılan kişisel geliştirici hesaplarında üretime çıkmadan önce en az 12 test kullanıcısıyla 14 gün kapalı test zorunludur; kuruluş hesaplarında bu şart yoktur.
 7. Üretim kanalına gönderin. İnceleme genellikle birkaç gün sürer.
@@ -58,8 +58,8 @@ npx cap sync                                      # ayarları android/ ve ios/ p
 4. [App Store Connect](https://appstoreconnect.apple.com)'te uygulamayı oluşturun ve şunları doldurun:
    - Kategori: İş. Fiyat: Ücretsiz.
    - Gizlilik etiketi (App Privacy): toplanan veriler.
-   - Gizlilik politikası adresi.
-   - Hesap silme: uygulama içinden hesap silme yolu zorunlu (5.1.1(v)). **Panelde henüz yok; yayından önce eklenmeli.**
+   - Gizlilik politikası adresi: `PUSULA_URL/gizlilik`.
+   - Hesap silme (5.1.1(v)): uygulamada **Hesabım > Hesabı sil**; firma sahipleri **Firma ayarları > Firmayı sil** ile firmayı ve tüm verisini silebilir.
 5. Xcode > Product > Archive > Distribute App > App Store Connect ile yükleyin. Önce TestFlight'ta deneyin.
 6. İncelemeye gönderirken "App Review Information" kısmına bir demo hesabı ve şu notu yazın:
 
