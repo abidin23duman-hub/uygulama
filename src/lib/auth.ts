@@ -8,7 +8,7 @@ import { SESSION_COOKIE, SESSION_DAYS, signSession, verifySession } from "./sess
 
 export type Ctx = {
   user: { id: string; name: string; email: string };
-  tenant: { id: string; name: string; city: string | null; erp: string | null; plan: string };
+  tenant: { id: string; name: string; city: string | null; erp: string | null; plan: string; sector: string; demoData: boolean };
   role: Role;
   tenants: { id: string; name: string }[];
 };
@@ -35,7 +35,7 @@ export async function requireCtx(): Promise<Ctx> {
   const user = await db.query.users.findFirst({ where: eq(schema.users.id, s.uid) });
   if (!user) redirect("/giris");
   const rows = await db
-    .select({ id: schema.tenants.id, name: schema.tenants.name, city: schema.tenants.city, erp: schema.tenants.erp, plan: schema.tenants.plan, role: schema.memberships.role })
+    .select({ id: schema.tenants.id, name: schema.tenants.name, city: schema.tenants.city, erp: schema.tenants.erp, plan: schema.tenants.plan, sector: schema.tenants.sector, demoData: schema.tenants.demoData, role: schema.memberships.role })
     .from(schema.memberships)
     .innerJoin(schema.tenants, eq(schema.memberships.tenantId, schema.tenants.id))
     .where(eq(schema.memberships.userId, user.id))
@@ -44,7 +44,7 @@ export async function requireCtx(): Promise<Ctx> {
   const cur = rows.find((r) => r.id === s.tid) ?? rows[0];
   return {
     user: { id: user.id, name: user.name, email: user.email },
-    tenant: { id: cur.id, name: cur.name, city: cur.city, erp: cur.erp, plan: cur.plan },
+    tenant: { id: cur.id, name: cur.name, city: cur.city, erp: cur.erp, plan: cur.plan, sector: cur.sector, demoData: cur.demoData },
     role: cur.role,
     tenants: rows.map((r) => ({ id: r.id, name: r.name })),
   };

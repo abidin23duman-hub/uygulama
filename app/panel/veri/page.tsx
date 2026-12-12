@@ -3,6 +3,7 @@ import { canImport, requireCtx } from "@/lib/auth";
 import * as q from "@/lib/queries";
 import { int } from "@/lib/format";
 import { Card, Chip, Table } from "@/components/ui";
+import { channelsFor, channelWord, sectorOf } from "@/lib/sectors";
 import { PageHead } from "@/components/header";
 import { headers } from "next/headers";
 import { desc, eq } from "drizzle-orm";
@@ -28,11 +29,12 @@ export default async function Data() {
   const apiUrl = process.env.PUBLIC_URL ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
   const rows: ConnectorRow[] = conns.map((c) => ({ id: c.id, erp: c.erp, name: c.name, keyPrefix: c.keyPrefix, settings: c.settings, lastSeen: when(c.lastSeenAt), lastSync: when(c.lastSyncAt), lastError: c.lastError }));
   const canEdit = canImport(ctx.role);
+  const sec = sectorOf(ctx.tenant.sector);
   return (
     <>
       <PageHead title="Veri kaynakları" sub="ERP bağlantıları ve dosya yükleme" />
       <div className="r11">
-        <Card title="Satış verisi yükle" note="Zorunlu sütunlar: tarih, kanal (Zincir market, Yerel market, HoReCa), tutar. İsteğe bağlı: müşteri, ürün, maliyet. Dosyadaki günlerin eski kayıtları yenileriyle değiştirilir.">
+        <Card title="Satış verisi yükle" note={`Zorunlu sütunlar: tarih, ${channelWord(sec).toLocaleLowerCase("tr-TR")} (${channelsFor(sec).map((c) => c.label).join(", ")}), tutar. İsteğe bağlı: ${sec.party.one.toLocaleLowerCase("tr-TR")}, ürün, maliyet. Dosyadaki günlerin eski kayıtları yenileriyle değiştirilir.`}>
           <ImportForm allowed={canImport(ctx.role)} />
           <h2 style={{ marginTop: 22 }}>Son yüklemeler</h2>
           <Table stack cols={[{ head: "Dosya" }, { head: "Kullanıcı" }, { head: "Satır", num: true }, { head: "Gün", num: true }, { head: "Tarih" }]}

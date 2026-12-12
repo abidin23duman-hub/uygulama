@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { db, schema as s } from "@/db";
 import { canImport, requireCtx } from "@/lib/auth";
 import { rowsToSales } from "@/lib/import";
+import { sectorChannel, sectorOf } from "@/lib/sectors";
 
 export type ImportState = { ok?: string; error?: string; errors?: { line: number; reason: string }[] };
 
@@ -48,7 +49,7 @@ export async function importSales(_: ImportState, form: FormData): Promise<Impor
 
   let table: unknown[][];
   try { table = await readTable(file); } catch (e) { return { error: e instanceof Error ? e.message : "Dosya okunamadı." }; }
-  const { rows, errors } = rowsToSales(table);
+  const { rows, errors } = rowsToSales(table, (v) => sectorChannel(sectorOf(ctx.tenant.sector), v));
   if (!rows.length) return { error: "Hiç satır işlenemedi. Sütun başlıklarını şablonla karşılaştırın.", errors: errors.slice(0, 20) };
 
   const tid = ctx.tenant.id;

@@ -17,6 +17,10 @@ export const tenants = pgTable("tenants", {
   city: text("city"),
   plan: text("plan").notNull().default("baslangic"),
   erp: text("erp"),
+  // Sektör kodu (src/lib/sectors.ts): kanal adları, terimler ve öne çıkan modüller buna göre değişir
+  sector: text("sector").notNull().default("gida"),
+  // Firma örnek verilerle açıldıysa true; örnek veriler yalnızca bu durumda tek tuşla silinebilir
+  demoData: boolean("demo_data").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
