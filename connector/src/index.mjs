@@ -119,9 +119,31 @@ export async function syncOnce({ cfg, runQuery, api, today = todayTR(), state = 
       for (const [i, part] of parts.entries()) await api.send("sales", { from: a, to: b, rows: part, replace: i === 0 });
       total += rows.length;
     }
-    state.ilkYuklemeTamam = true;
     return total;
   });
+
+  await step("alislar", async () => {
+    const days = state.ilkYuklemeTamam ? cfg.artimliGun ?? 45 : cfg.ilkYuklemeGun ?? 400;
+    const from = addDays(today, -days);
+    let total = 0;
+    for (const [a, b] of windows(from, today, 31)) {
+      const rows = (await runQuery(q.alislar, { from: a, to: b }))
+        .map((r) => ({
+          date: ymd(r.d),
+          supplier: String(r.supp ?? "").trim() || "Bilinmeyen tedarikçi",
+          productCode: r.prod ? String(r.prod).trim() || undefined : undefined,
+          qty: round2(r.qty),
+          amount: round2(r.amount),
+        }))
+        .filter((r) => r.amount !== 0);
+      const parts = rows.length ? chunk(rows, 15000) : [[]];
+      for (const [i, part] of parts.entries()) await api.send("purchases", { from: a, to: b, rows: part, replace: i === 0 });
+      total += rows.length;
+    }
+    return total;
+  });
+
+  if (summary.satislar !== "hata") state.ilkYuklemeTamam = true;
 
   return summary;
 }
@@ -156,7 +178,7 @@ async function main() {
   if (args.includes("--test")) {
     const db = await mssqlRunner(cfg);
     const q = queriesFor(cfg), today = todayTR();
-    const params = { urunler: {}, musteriler: {}, bakiyeler: {}, borclar: { since: addDays(today, -30) }, satislar: { from: addDays(today, -7), to: today } };
+    const params = { urunler: {}, musteriler: {}, bakiyeler: {}, borclar: { since: addDays(today, -30) }, satislar: { from: addDays(today, -7), to: today }, alislar: { from: addDays(today, -30), to: today } };
     for (const [name, p] of Object.entries(params)) {
       try {
         const rows = await db.run(q[name], p);

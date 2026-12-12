@@ -6,7 +6,7 @@ import { findInvite } from "./actions";
 import { AcceptForm } from "./form";
 
 export const metadata: Metadata = { title: "Davet" };
-const ROLE = { owner: "sahip", manager: "yönetici", viewer: "izleyici" } as const;
+const ROLE = { owner: "sahip", manager: "yönetici", viewer: "izleyici", field: "saha personeli" } as const;
 
 export default async function InvitePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;

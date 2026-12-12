@@ -4,7 +4,8 @@ import {
 
 const money = (name: string) => numeric(name, { precision: 16, scale: 2, mode: "number" });
 
-export const roleEnum = pgEnum("role", ["owner", "manager", "viewer"]);
+// field: saha personeli; panelleri görür, yalnızca rakip fiyatı girebilir.
+export const roleEnum = pgEnum("role", ["owner", "manager", "viewer", "field"]);
 export const channelEnum = pgEnum("channel", ["zincir", "yerel", "horeca"]);
 export const cashKindEnum = pgEnum("cash_kind", ["havale", "verilen_cek", "alinan_cek", "maas", "kamu", "diger"]);
 
@@ -159,6 +160,38 @@ export const invites = pgTable("invites", {
   acceptedAt: timestamp("accepted_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("invites_tenant").on(t.tenantId)]);
+
+/** TCMB gösterge kurları (tüm firmalar için ortak). */
+export const fxRates = pgTable("fx_rates", {
+  date: date("date", { mode: "string" }).notNull(),
+  code: text("code").notNull(), // USD, EUR, ...
+  buying: numeric("buying", { precision: 12, scale: 4, mode: "number" }).notNull(),
+  selling: numeric("selling", { precision: 12, scale: 4, mode: "number" }).notNull(),
+}, (t) => [primaryKey({ columns: [t.date, t.code] })]);
+
+/** Sahadan veya dosyadan girilen rakip raf/teklif fiyatları. */
+export const competitorPrices = pgTable("competitor_prices", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  productId: uuid("product_id").notNull().references(() => products.id, { onDelete: "cascade" }),
+  competitor: text("competitor").notNull(), // rakip firma veya marka
+  store: text("store"), // gözlemlendiği market / müşteri
+  price: money("price").notNull(),
+  observedOn: date("observed_on", { mode: "string" }).notNull(),
+  enteredBy: uuid("entered_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("competitor_prices_tenant").on(t.tenantId, t.observedOn)]);
+
+/** ERP'den gelen alış faturası satırları (günlük, tedarikçi ve ürün bazında). */
+export const purchases = pgTable("purchases", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  date: date("date", { mode: "string" }).notNull(),
+  supplier: text("supplier").notNull(),
+  productId: uuid("product_id").references(() => products.id, { onDelete: "set null" }),
+  qty: numeric("qty", { precision: 16, scale: 3, mode: "number" }).notNull(),
+  amount: money("amount").notNull(),
+}, (t) => [index("purchases_tenant_date").on(t.tenantId, t.date)]);
 
 export type Erp = (typeof erpEnum.enumValues)[number];
 export type Channel = (typeof channelEnum.enumValues)[number];

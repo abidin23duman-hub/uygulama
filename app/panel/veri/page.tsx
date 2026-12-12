@@ -13,7 +13,7 @@ import { ConnectorItem, NewConnector, type ConnectorRow } from "./connectors";
 export const metadata: Metadata = { title: "Veri kaynakları" };
 
 const when = (d: Date | null) => (d ? d.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", dateStyle: "short", timeStyle: "short" }) : null);
-const ENTITY: Record<string, string> = { products: "Stok kartları", customers: "Cari kartlar ve bakiyeler", sales: "Satışlar", cash_accounts: "Kasa ve banka",
+const ENTITY: Record<string, string> = { products: "Stok kartları", customers: "Cari kartlar ve bakiyeler", sales: "Satışlar", cash_accounts: "Kasa ve banka", purchases: "Alış faturaları", "ajan:alislar": "Bağlayıcı: alış sorgusu",
   "ajan:sql-baglanti": "Bağlayıcı: SQL bağlantısı", "ajan:urunler": "Bağlayıcı: stok kartı sorgusu", "ajan:cariler": "Bağlayıcı: cari sorgusu", "ajan:satislar": "Bağlayıcı: satış sorgusu" };
 
 export default async function Data() {

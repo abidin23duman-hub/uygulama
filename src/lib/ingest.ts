@@ -31,6 +31,11 @@ export const schemas = {
     replace: z.boolean().default(true),
   }).refine((v) => v.from <= v.to, "from, to'dan büyük olamaz").refine((v) => v.rows.every((r) => r.date >= v.from && r.date <= v.to), "Satırlar from–to aralığında olmalı"),
   cash_accounts: z.object({ rows: z.array(z.object({ name, balance: amount })).max(500) }),
+  purchases: z.object({
+    from: ymd, to: ymd,
+    rows: z.array(z.object({ date: ymd, supplier: name, productCode: code.optional(), qty: amount, amount })).max(MAX_ROWS),
+    replace: z.boolean().default(true),
+  }).refine((v) => v.from <= v.to, "from, to'dan büyük olamaz").refine((v) => v.rows.every((r) => r.date >= v.from && r.date <= v.to), "Satırlar from–to aralığında olmalı"),
 };
 export type Entity = keyof typeof schemas;
 export const ENTITIES = Object.keys(schemas) as Entity[];
@@ -100,6 +105,21 @@ export async function ingest(tid: string, entity: Entity, body: unknown): Promis
           };
         });
         for (const part of chunk(values, 2000)) await tx.insert(s.sales).values(part);
+      });
+      return v.rows.length;
+    }
+    case "purchases": {
+      const v = schemas.purchases.parse(body);
+      await db.transaction(async (tx) => {
+        const codes = [...new Set(v.rows.map((r) => r.productCode).filter(Boolean))] as string[];
+        const prods = new Map<string, string>();
+        for (const part of chunk(codes, 1000)) {
+          const found = await tx.select({ id: s.products.id, code: s.products.externalCode }).from(s.products).where(and(eq(s.products.tenantId, tid), inArray(s.products.externalCode, part)));
+          for (const p of found) prods.set(p.code!, p.id);
+        }
+        if (v.replace) await tx.delete(s.purchases).where(and(eq(s.purchases.tenantId, tid), between(s.purchases.date, v.from, v.to)));
+        const values = v.rows.map((r) => ({ tenantId: tid, date: r.date, supplier: r.supplier, qty: r.qty, amount: r.amount, productId: r.productCode ? prods.get(r.productCode) ?? null : null }));
+        for (const part of chunk(values, 2000)) await tx.insert(s.purchases).values(part);
       });
       return v.rows.length;
     }

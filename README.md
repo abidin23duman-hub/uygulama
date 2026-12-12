@@ -9,9 +9,10 @@ Gıda distribütörleri ve toptancılar için çoklu firmalı (multi-tenant) gü
 - **Finans:** 30 günlük nakit akış tahmini, alacak yaşlandırma ve DSO, çek/senet ve ödeme takvimi, kredi limit doluluğu
 - **Stok:** stok değeri ve stok günü, son kullanma tarihi yaklaşan partiler
 - **Veri kaynakları:** Logo, Mikro ve Netsis bağlantıları (bağlayıcı ajan + API anahtarı), Excel (.xlsx) ve CSV yükleme, eşitleme ve yükleme geçmişi, firma kullanıcıları
+- **Piyasa:** TCMB döviz kurları (her gün otomatik), sahadan telefonla veya Excel ile girilen rakip/raf fiyatları ve liste fiyatıyla karşılaştırma, ERP alış faturalarından tedarikçi fiyat değişimleri
 - **Hedefler:** aylık ciro hedefi girişi, geçen yıl ve gerçekleşen karşılaştırması, büyüme oranıyla toplu doldurma
 - **Ekip:** davet bağlantısıyla kullanıcı ekleme (7 gün geçerli, tek kullanımlık), rol değiştirme, kullanıcı çıkarma
-- **Çoklu firma ve roller:** her sorgu oturumdaki firmayla sınırlıdır; roller sahip, yönetici, izleyici (izleyici veri yükleyemez)
+- **Çoklu firma ve roller:** her sorgu oturumdaki firmayla sınırlıdır; roller sahip, yönetici, saha personeli, izleyici (saha personeli yalnızca rakip fiyatı girer; izleyici veri giremez)
 
 ## Teknoloji
 
@@ -27,6 +28,17 @@ npm run db:migrate            # tabloları oluşturur
 npm run db:seed               # 3 demo firma ve ~14 aylık örnek veri
 npm run dev                   # http://localhost:3000
 ```
+
+### Döviz kurları (TCMB)
+
+Kurlar `fx_rates` tablosunda tutulur ve tüm firmalar için ortaktır. Piyasa ekranı açıldığında eksik günler kendiliğinden çekilir; ayrıca sunucuda günde bir kez (ör. hafta içi 15:45 sonrası) şu çağrıyı zamanlayın:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" https://ALAN-ADINIZ/api/cron/kurlar          # son 7 gün
+curl -H "Authorization: Bearer $CRON_SECRET" "https://ALAN-ADINIZ/api/cron/kurlar?gun=400" # ilk kurulumda geçmiş
+```
+
+Vercel kullanıyorsanız `vercel.json` içinde bir cron tanımı yeterlidir; Vercel `CRON_SECRET` değerini başlığa kendisi ekler.
 
 Demo girişleri (şifre hepsinde `demo1234`):
 
@@ -67,7 +79,7 @@ npm run lint                 # TypeScript kontrolü
 
 1. Bağlayıcı: kasa/banka, çek/senet ve stok partisi (SKT) sorguları; Windows kurulum paketi
 2. Kasa/banka, cari ve çek/senet için dosya yükleme şablonları
-3. Operasyon (OTIF, araç doluluğu, saha satış) ve Piyasa (TCMB kurları, tedarikçi ve rakip fiyatları) ekranları
+3. Operasyon ekranı (OTIF, araç doluluğu, saha satış)
 4. Davetlerin e-postayla otomatik gönderimi, şifre sıfırlama, kanal bazında hedef
 5. Abonelik ve faturalama (iyzico veya PayTR), KVKK metinleri, denetim kaydı
 6. Sabah özeti e-postası ve WhatsApp bildirimi
