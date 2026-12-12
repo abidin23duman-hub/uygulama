@@ -9,6 +9,7 @@ import { requireCtx } from "@/lib/auth";
 import { billingMode, cancelSubscription, initCheckout } from "@/lib/iyzico";
 import { iyzicoPlanRef, PLAN_IDS, type PlanId } from "@/lib/plans";
 import { activate, markCanceled } from "@/lib/subscription";
+import { publicUrl } from "@/lib/public-url";
 
 export type CheckoutState = { error?: string; checkout?: string; values?: Record<string, string> };
 
@@ -25,7 +26,8 @@ const Billing = z.object({
 const FIELDS = ["plan", "name", "surname", "company", "phone", "taxId", "address", "city"];
 
 async function baseUrl() {
-  if (process.env.PUBLIC_URL) return process.env.PUBLIC_URL.replace(/\/+$/, "");
+  const pub = publicUrl();
+  if (pub) return pub;
   const h = await headers();
   return `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
 }

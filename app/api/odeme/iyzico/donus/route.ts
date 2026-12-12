@@ -3,13 +3,14 @@ import { db, schema as s } from "@/db";
 import { retrieveCheckout } from "@/lib/iyzico";
 import type { PlanId } from "@/lib/plans";
 import { activate } from "@/lib/subscription";
+import { publicUrl } from "@/lib/public-url";
 
 /**
  * iyzico ödeme formu bitince tarayıcıyı buraya POST eder (token). Oturum çerezine güvenmeden
  * token'ı iyzico'dan doğrular, başlatılan ödeme kaydından firmayı bulur ve aboneliği açar.
  */
 export async function POST(req: Request) {
-  const back = (q: string) => Response.redirect(new URL(`/panel/abonelik?odeme=${q}`, process.env.PUBLIC_URL || req.url), 303);
+  const back = (q: string) => Response.redirect(new URL(`/panel/abonelik?odeme=${q}`, publicUrl() || req.url), 303);
   const form = await req.formData().catch(() => null);
   const token = String(form?.get("token") ?? "");
   if (!token) return back("hata");
