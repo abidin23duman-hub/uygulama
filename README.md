@@ -91,6 +91,10 @@ Mobil uygulamada (Kullanıcı Ajanı'nda `PusulaApp` işareti varsa) fiyat, plan
 
 PayTR alternatifi: `src/lib/iyzico.ts` ile aynı arayüzde (ödeme formu başlatma, dönüş doğrulama, bildirim) bir sağlayıcı eklenerek bağlanabilir; şu an yalnızca iyzico var.
 
+## Mobil uygulama (Android ve iOS)
+
+`mobile/` klasöründe paneli açan Capacitor kabuğu var. Mağaza kuralları gereği uygulamada ödeme, fiyat ve abonelik bağlantısı gösterilmez. Kurulum ve Google Play / App Store yayın adımları: [mobile/README.md](mobile/README.md).
+
 ## Testler
 
 ```bash

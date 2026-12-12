@@ -1,0 +1,22 @@
+{
+  "name": "pusula-mobil",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pusula paneli için Android ve iOS kabuğu (Capacitor). Web uygulamasını PUSULA_URL adresinden açar.",
+  "scripts": {
+    "ikon": "node scripts/ikon.mjs && capacitor-assets generate --android --ios --iconBackgroundColor '#16211b' --iconBackgroundColorDark '#16211b' --splashBackgroundColor '#16211b' --splashBackgroundColorDark '#16211b'",
+    "sync": "cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/ios": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.2.0",
+    "typescript": "^5.9.3"
+  }
+}
