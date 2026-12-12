@@ -1,6 +1,7 @@
 import { requireCtx } from "@/lib/auth";
 import { logout, switchTenant } from "../actions";
 import { Nav, TenantSwitch } from "./nav";
+import { sectorOf } from "@/lib/sectors";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireCtx();
@@ -15,7 +16,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       </aside>
       <main>
         <div className="top">
-          <div className="tl"><span className="kl">{ctx.tenant.name}{ctx.tenant.city ? `, ${ctx.tenant.city}` : ""}</span></div>
+          <div className="tl"><span className="kl">{ctx.tenant.name}{ctx.tenant.city ? `, ${ctx.tenant.city}` : ""} · {sectorOf(ctx.tenant.sector).label}</span></div>
           <div className="tr">
             <TenantSwitch tenants={ctx.tenants} current={ctx.tenant.id} action={switchTenant} />
             <form action={logout}><button className="ghost" type="submit" title={ctx.user.email}>Çıkış ({ctx.user.name.split(" ")[0]})</button></form>

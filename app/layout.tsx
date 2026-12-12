@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Pusula", template: "%s · Pusula" },
-  description: "Gıda distribütörleri için günlük yönetim paneli",
+  description: "Distribütörler ve toptancılar için günlük yönetim paneli",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 

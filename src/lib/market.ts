@@ -7,7 +7,7 @@ const norm = (s: unknown) => String(s ?? "").trim().toLocaleLowerCase("tr-TR").r
 const HEAD: Record<string, keyof CompetitorRow | "product"> = {
   tarih: "observedOn", ürün: "product", "ürün adı": "product", "stok kodu": "product", "ürün kodu": "product",
   rakip: "competitor", marka: "competitor", "rakip firma": "competitor",
-  market: "store", mağaza: "store", müşteri: "store", nokta: "store",
+  market: "store", mağaza: "store", müşteri: "store", nokta: "store", bayi: "store", eczane: "store", kurum: "store", servis: "store", bölge: "store", şube: "store", "rakip mağaza": "store",
   fiyat: "price", "raf fiyatı": "price", "teklif fiyatı": "price",
 };
 

@@ -12,6 +12,7 @@ import { LineChart } from "@/components/charts";
 import { PageHead } from "@/components/header";
 import { deletePrice } from "./actions";
 import { PriceEntry, PriceUpload } from "./forms";
+import { pointWord, sectorOf } from "@/lib/sectors";
 
 export const metadata: Metadata = { title: "Piyasa" };
 const nf4 = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
@@ -26,6 +27,7 @@ async function ensureFx(today: string) {
 
 export default async function Market() {
   const ctx = await requireCtx();
+  const sec = sectorOf(ctx.tenant.sector);
   const tid = ctx.tenant.id, today = todayTR();
   await ensureFx(today);
   const since30 = addDays(today, -30);
@@ -76,8 +78,8 @@ export default async function Market() {
         <Kpi label="Rakipten pahalı ürün" value={comp.length ? `${pricier} / ${comp.length}` : "—"} sub="Son 30 gün, %2 üzeri fark" />
       </div>
       {canEnterPrices(ctx.role) && (
-        <Card title="Rakip fiyatı gir" note="Sahada gördüğünüz raf veya teklif fiyatını girin. Rakip ve market bir sonraki giriş için hatırlanır." className="mb">
-          <PriceEntry products={products.map((p) => ({ id: p.id, name: p.name }))} today={today} competitors={competitors} />
+        <Card title="Rakip fiyatı gir" note={`Sahada gördüğünüz raf veya teklif fiyatını girin. Rakip ve ${pointWord(sec)} bir sonraki giriş için hatırlanır.`} className="mb">
+          <PriceEntry products={products.map((p) => ({ id: p.id, name: p.name }))} today={today} competitors={competitors} point={sec.point} />
         </Card>
       )}
       <div className="r2">
@@ -99,10 +101,10 @@ export default async function Market() {
             rows={changes.slice(0, 15).map((c) => [pname.get(c.productId) ?? "—", c.supplier, tl(c.prev), tl(c.last), <Delta key="d" v={c.change} inverse />, fmtDay(c.lastDate)])} />
         </Card>
         <Card title="Son girilen rakip fiyatları">
-          <Table stack cols={[{ head: "Tarih" }, { head: "Ürün" }, { head: "Rakip, market" }, { head: "Fiyat", num: true }, { head: "Giren" }, { head: "" }]}
+          <Table stack cols={[{ head: "Tarih" }, { head: "Ürün" }, { head: `Rakip, ${pointWord(sec)}` }, { head: "Fiyat", num: true }, { head: "Giren" }, { head: "" }]}
             rows={recent.map((r) => [fmtDay(r.observedOn), pname.get(r.productId) ?? "—", <span key="c">{r.competitor}{r.store && <small style={{ display: "block", color: "var(--mute)" }}>{r.store}</small>}</span>, tl(r.price), r.user ?? "—",
               canImport(ctx.role) || r.enteredBy === ctx.user.id ? <form key="x" action={deletePrice}><input type="hidden" name="id" value={r.id} /><button className="ghost" type="submit" aria-label="Sil">Sil</button></form> : null])} />
-          {canEnterPrices(ctx.role) && <><h2 style={{ marginTop: 22 }}>Toplu yükleme</h2><PriceUpload /></>}
+          {canEnterPrices(ctx.role) && <><h2 style={{ marginTop: 22 }}>Toplu yükleme</h2><PriceUpload point={sec.point} /></>}
         </Card>
       </div>
     </>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useActionState } from "react";
 import { login, type LoginState } from "../actions";
 
@@ -12,7 +13,8 @@ export function LoginForm({ demo }: { demo: boolean }) {
       <label>Şifre<input id="password" name="password" type="password" autoComplete="current-password" required /></label>
       {state.error && <p className="err" role="alert">{state.error}</p>}
       <button type="submit" disabled={pending}>{pending ? "Giriş yapılıyor…" : "Giriş yap"}</button>
-      {demo && <p className="hint">Demo: patron@pusula.demo / demo1234 (üç firmaya erişir)</p>}
+      <p className="hint">Hesabınız yok mu? <Link href="/kayit">Firmanızı oluşturun</Link></p>
+      {demo && <p className="hint">Demo: patron@pusula.demo / demo1234 (farklı sektörlerden altı firmaya erişir)</p>}
     </form>
   );
 }

@@ -48,9 +48,9 @@ function valid(y: number, mo: number, d: number) {
 
 const HEADERS: Record<string, keyof ImportRow> = {
   tarih: "date", date: "date", "fatura tarihi": "date",
-  kanal: "channel", channel: "channel", "satış kanalı": "channel",
+  kanal: "channel", channel: "channel", "satış kanalı": "channel", "mağaza tipi": "channel",
   tutar: "amount", ciro: "amount", "net tutar": "amount", amount: "amount", "satış tutarı": "amount",
-  müşteri: "customer", "cari": "customer", "cari adı": "customer", "müşteri adı": "customer",
+  müşteri: "customer", "cari": "customer", "cari adı": "customer", "müşteri adı": "customer", şube: "customer", "şube adı": "customer",
   ürün: "product", "stok adı": "product", "ürün adı": "product",
   maliyet: "cost", "satılan malın maliyeti": "cost",
 };
@@ -59,7 +59,7 @@ const HEADERS: Record<string, keyof ImportRow> = {
  * Başlık satırlı tabloyu (CSV veya Excel'den okunmuş) satış satırlarına çevirir.
  * Başlık yoksa sütun sırası tarih, kanal, tutar kabul edilir.
  */
-export function rowsToSales(table: unknown[][]): ImportResult {
+export function rowsToSales(table: unknown[][], channelOf?: (v: unknown) => Channel | null): ImportResult {
   const out: ImportRow[] = [], errors: ImportResult["errors"] = [];
   if (!table.length) return { rows: out, errors: [{ line: 0, reason: "Dosya boş." }] };
   const head = table[0].map(norm);
@@ -72,7 +72,7 @@ export function rowsToSales(table: unknown[][]): ImportResult {
     if (!r || r.every((c) => String(c ?? "").trim() === "")) continue;
     const rec: Record<string, unknown> = {};
     cols.forEach((k, j) => { if (k) rec[k] = r[j]; });
-    const date = parseDate(rec.date), channel = parseChannel(rec.channel), amount = parseAmount(rec.amount);
+    const date = parseDate(rec.date), channel = channelOf?.(rec.channel) ?? parseChannel(rec.channel), amount = parseAmount(rec.amount);
     if (!date) { errors.push({ line: i + 1, reason: "Tarih okunamadı" }); continue; }
     if (!channel) { errors.push({ line: i + 1, reason: `Kanal tanınmadı: ${String(rec.channel ?? "")}` }); continue; }
     if (amount === null) { errors.push({ line: i + 1, reason: "Tutar okunamadı" }); continue; }

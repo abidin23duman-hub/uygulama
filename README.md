@@ -12,6 +12,8 @@ Gıda distribütörleri ve toptancılar için çoklu firmalı (multi-tenant) gü
 - **Piyasa:** TCMB döviz kurları (her gün otomatik), sahadan telefonla veya Excel ile girilen rakip/raf fiyatları ve liste fiyatıyla karşılaştırma, ERP alış faturalarından tedarikçi fiyat değişimleri
 - **Hedefler:** aylık ciro hedefi girişi, geçen yıl ve gerçekleşen karşılaştırması, büyüme oranıyla toplu doldurma
 - **Ekip:** davet bağlantısıyla kullanıcı ekleme (7 gün geçerli, tek kullanımlık), rol değiştirme, kullanıcı çıkarma
+- **Sektörler:** firma kurulurken 10 sektörden biri seçilir (gıda, içecek, temizlik/kozmetik, FMCG/tütün, toptancı/cash & carry, ilaç/medikal depo, yapı malzemesi/hırdavat, oto yedek parça, tarım/yem/gübre, market zinciri). Kanal adları, ekran başlıkları, öne çıkan modüller (SKT/miat, çek ve senet portföyü, şube kırılımı, yavaş dönen stok) ve örnek veri sektöre göre değişir. Tanımlar `src/lib/sectors.ts` içinde
+- **Firma oluşturma:** `/kayit` sayfasından sektör seçerek firma açma, isteğe bağlı sektöre uygun örnek veri; Firma ayarlarından sektör değiştirme, örnek verileri silme ve yeni firma ekleme
 - **Çoklu firma ve roller:** her sorgu oturumdaki firmayla sınırlıdır; roller sahip, yönetici, saha personeli, izleyici (saha personeli yalnızca rakip fiyatı girer; izleyici veri giremez)
 
 ## Teknoloji
@@ -25,7 +27,7 @@ npm install
 cp .env.example .env          # DATABASE_URL ve SESSION_SECRET'ı doldurun
 docker compose up -d          # yerel PostgreSQL (isteğe bağlı)
 npm run db:migrate            # tabloları oluşturur
-npm run db:seed               # 3 demo firma ve ~14 aylık örnek veri
+npm run db:seed               # farklı sektörlerden 6 demo firma ve ~14 aylık örnek veri
 npm run dev                   # http://localhost:3000
 ```
 
@@ -44,7 +46,7 @@ Demo girişleri (şifre hepsinde `demo1234`):
 
 | E-posta | Erişim |
 | --- | --- |
-| patron@pusula.demo | Üç firma, sahip |
+| patron@pusula.demo | Altı firma (gıda, yapı, ilaç, market zinciri), sahip |
 | yonetici@akdeniz.demo | Akdeniz Gıda, yönetici |
 | izleyici@marmara.demo | Marmara Toptan, izleyici |
 

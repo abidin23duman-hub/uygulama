@@ -109,3 +109,11 @@ a{color:inherit}
 .authbox input{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;background:var(--bg)}
 .num-in{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;background:var(--bg);text-align:right;width:150px;font-variant-numeric:tabular-nums}
 table.mid td{vertical-align:middle}
+.sectors{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.sectors legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
+.sectors label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--bg)}
+.sectors label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sectors input{flex:none;width:16px!important;height:16px;margin-top:3px;padding:0;border:0;accent-color:var(--ink);min-height:0}
+.sectors span{display:grid;gap:2px}.sectors small{color:var(--mute);font-size:12.5px;font-weight:400}
+.authbox.wide{width:min(760px,100%)}
+.check{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important}.check input{width:auto!important;min-height:0!important;margin-top:4px}
