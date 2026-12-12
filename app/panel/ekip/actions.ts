@@ -7,6 +7,7 @@ import { z } from "zod";
 import { db, schema as s } from "@/db";
 import { canImport, requireCtx } from "@/lib/auth";
 import { hashKey } from "@/lib/apikey";
+import { publicUrl } from "@/lib/public-url";
 
 export type InviteState = { error?: string; link?: string; email?: string; role?: string };
 const INVITE_DAYS = 7;
@@ -38,7 +39,7 @@ export async function createInvite(_: InviteState, form: FormData): Promise<Invi
     expiresAt: new Date(Date.now() + INVITE_DAYS * 864e5),
   });
   const h = await headers();
-  const base = process.env.PUBLIC_URL ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+  const base = publicUrl() ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
   revalidatePath("/panel/ekip");
   return { link: `${base}/davet/${token}`, email };
 }

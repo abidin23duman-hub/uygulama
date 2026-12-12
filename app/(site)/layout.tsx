@@ -5,9 +5,10 @@ import { isApp } from "@/lib/auth";
 import { legal } from "@/lib/legal";
 import { Logo } from "./parts";
 import "./site.css";
+import { publicUrl } from "@/lib/public-url";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.PUBLIC_URL || "https://pusula.example.com"),
+  metadataBase: new URL(publicUrl() ?? "https://pusula.example.com"),
   title: { default: "Pusula: distribütörler için günlük yönetim paneli", template: "%s · Pusula" },
   description: "Dünkü ciro, nakit, alacak, stok ve hedefler her sabah tek ekranda. Logo, Mikro ve Netsis ile çalışır. 14 gün ücretsiz deneyin.",
   openGraph: { type: "website", locale: "tr_TR", siteName: "Pusula", images: [{ url: "/site/ozet.jpg", width: 1440, height: 900 }] },

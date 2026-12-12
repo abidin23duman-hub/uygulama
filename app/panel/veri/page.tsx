@@ -10,6 +10,7 @@ import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { ImportForm } from "./form";
 import { ConnectorItem, NewConnector, type ConnectorRow } from "./connectors";
+import { publicUrl } from "@/lib/public-url";
 
 export const metadata: Metadata = { title: "Veri kaynakları" };
 
@@ -26,7 +27,7 @@ export default async function Data() {
     db.select().from(schema.syncRuns).where(eq(schema.syncRuns.tenantId, tid)).orderBy(desc(schema.syncRuns.createdAt)).limit(12),
   ]);
   const h = await headers();
-  const apiUrl = process.env.PUBLIC_URL ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+  const apiUrl = publicUrl() ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
   const rows: ConnectorRow[] = conns.map((c) => ({ id: c.id, erp: c.erp, name: c.name, keyPrefix: c.keyPrefix, settings: c.settings, lastSeen: when(c.lastSeenAt), lastSync: when(c.lastSyncAt), lastError: c.lastError }));
   const canEdit = canImport(ctx.role);
   const sec = sectorOf(ctx.tenant.sector);

@@ -48,7 +48,7 @@ curl -H "Authorization: Bearer $CRON_SECRET" https://ALAN-ADINIZ/api/cron/kurlar
 curl -H "Authorization: Bearer $CRON_SECRET" "https://ALAN-ADINIZ/api/cron/kurlar?gun=400" # ilk kurulumda geçmiş
 ```
 
-Vercel'de `vercel.json` içindeki cron tanımı bu ucu hafta içi her gün 13:00 UTC'de (16:00 TSİ) çağırır; Vercel `CRON_SECRET` değerini başlığa kendisi ekler. Hobby planında cron günde en fazla bir kez çalışır ve saat o saat dilimi içinde kayabilir.
+Vercel'de `vercel.json` içindeki cron tanımı bu ucu her gün 13:00 UTC'de (16:00 TSİ) çağırır; Vercel `CRON_SECRET` değerini başlığa kendisi ekler. Hobby planında cron günde en fazla bir kez çalışır ve saat o saat dilimi içinde kayabilir.
 
 Demo girişleri (şifre hepsinde `demo1234`):
 

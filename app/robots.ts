@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { publicUrl } from "@/lib/public-url";
 
-const base = () => (process.env.PUBLIC_URL || "https://pusula.example.com").replace(/\/$/, "");
+const base = () => publicUrl() ?? "https://pusula.example.com";
 
 export default function robots(): MetadataRoute.Robots {
   return { rules: [{ userAgent: "*", allow: "/", disallow: ["/panel", "/api"] }], sitemap: `${base()}/sitemap.xml` };
