@@ -33,6 +33,12 @@ npm run db:seed               # farklı sektörlerden 6 demo firma ve ~14 aylık
 npm run dev                   # http://localhost:3000
 ```
 
+### Vercel'e yayınlama
+
+Vercel derlemesi `vercel-build` betiğini çalıştırır: önce `scripts/migrate.mjs` ile `drizzle/` klasöründeki migration'lar `DATABASE_URL` veritabanına uygulanır, sonra `next build` çalışır. Uygulanmış migration'lar atlandığı için her deploy'da güvenle çalışır; boş bir Neon veritabanında tablolar ilk deploy'da kurulur. Şema değişince `npm run db:generate` ile yeni migration üretip commit etmek yeterlidir.
+
+Vercel'de tanımlanması gereken ortam değişkenleri: `DATABASE_URL`, `SESSION_SECRET`, `PUBLIC_URL` (ör. `https://uygulama-pi.vercel.app`), `CRON_SECRET`, `ADMIN_EMAILS`. Ödeme ve yasal metin değişkenleri `.env.example` içinde.
+
 ### Döviz kurları (TCMB)
 
 Kurlar `fx_rates` tablosunda tutulur ve tüm firmalar için ortaktır. Piyasa ekranı açıldığında eksik günler kendiliğinden çekilir; ayrıca sunucuda günde bir kez (ör. hafta içi 15:45 sonrası) şu çağrıyı zamanlayın:
@@ -42,7 +48,7 @@ curl -H "Authorization: Bearer $CRON_SECRET" https://ALAN-ADINIZ/api/cron/kurlar
 curl -H "Authorization: Bearer $CRON_SECRET" "https://ALAN-ADINIZ/api/cron/kurlar?gun=400" # ilk kurulumda geçmiş
 ```
 
-Vercel kullanıyorsanız `vercel.json` içinde bir cron tanımı yeterlidir; Vercel `CRON_SECRET` değerini başlığa kendisi ekler.
+Vercel'de `vercel.json` içindeki cron tanımı bu ucu hafta içi her gün 13:00 UTC'de (16:00 TSİ) çağırır; Vercel `CRON_SECRET` değerini başlığa kendisi ekler. Hobby planında cron günde en fazla bir kez çalışır ve saat o saat dilimi içinde kayabilir.
 
 Demo girişleri (şifre hepsinde `demo1234`):
 
