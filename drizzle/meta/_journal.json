@@ -43,6 +43,13 @@
       "when": 1797059448083,
       "tag": "0005_abonelik",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797067966027,
+      "tag": "0006_demo_talepleri",
+      "breakpoints": true
     }
   ]
 }

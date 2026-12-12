@@ -228,3 +228,19 @@ export const billingEvents = pgTable("billing_events", {
   payload: jsonb("payload").$type<Record<string, unknown>>().notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Tanıtım sitesindeki "demo iste" formundan gelen talepler (panelde /panel/talepler, ADMIN_EMAILS). */
+export const demoRequests = pgTable("demo_requests", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  name: text("name").notNull(),
+  company: text("company").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  sector: text("sector"),
+  erp: text("erp"),
+  city: text("city"),
+  message: text("message"),
+  ip: text("ip"),
+  status: text("status").notNull().default("yeni"), // yeni | gorusuldu
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("demo_requests_created").on(t.createdAt)]);
