@@ -23,6 +23,7 @@ export function RegisterForm() {
         <label>Şifre tekrar<input id="password2" name="password2" type="password" autoComplete="new-password" required /></label>
       </div>
       <label className="check"><input id="demo" name="demo" type="checkbox" defaultChecked={state.values ? v.demo === "on" : true} /><span>Sektörüme uygun örnek verilerle başla. Panelin nasıl çalıştığını görmek için; kendi verinizi yüklemeden önce Firma ayarlarından tek tuşla silinir.</span></label>
+      <p className="hint">Firmayı oluşturarak <Link href="/kosullar" target="_blank">Kullanım koşulları</Link>nı kabul etmiş olursunuz. Kişisel verilerinizin nasıl işlendiği <Link href="/gizlilik" target="_blank">Aydınlatma metni</Link>nde anlatılır.</p>
       {state.error && <p className="err" role="alert">{state.error}</p>}
       <button type="submit" disabled={pending}>{pending ? "Firma hazırlanıyor…" : "Firmayı oluştur"}</button>
       <p className="hint">Hesabınız var mı? <Link href="/giris">Giriş yapın</Link></p>

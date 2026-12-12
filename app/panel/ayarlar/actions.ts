@@ -6,6 +6,9 @@ import { db, schema as s } from "@/db";
 import { requireCtx, setSession } from "@/lib/auth";
 import { SECTORS } from "@/lib/sectors";
 import { createTenant, FirmFields, loadDemo, removeDemo } from "@/lib/tenant-setup";
+import bcrypt from "bcryptjs";
+import { clearSession } from "@/lib/auth";
+import { deleteTenant } from "@/lib/account";
 
 export type FirmState = { error?: string; ok?: string; values?: Record<string, string> };
 
@@ -58,4 +61,27 @@ export async function addFirm(_: FirmState, form: FormData): Promise<FirmState> 
   const tid = await createTenant({ name: p.data.firm, city: p.data.city, sector: p.data.sector, ownerId: ctx.user.id, demo: form.get("demo") === "on" });
   await setSession(ctx.user.id, tid);
   redirect("/panel");
+}
+
+export type DeleteFirmState = { error?: string };
+
+/** Firmayı ve tüm verisini kalıcı olarak siler. Sahip, şifresini ve firma adını yazarak onaylar. */
+export async function deleteFirm(_: DeleteFirmState, form: FormData): Promise<DeleteFirmState> {
+  const ctx = await requireCtx({ allowLocked: true });
+  if (ctx.role !== "owner") return { error: "Firmayı yalnızca firma sahibi silebilir." };
+  if (String(form.get("confirmName") ?? "").trim() !== ctx.tenant.name) return { error: "Onay için firma adını aynen yazın." };
+  const user = await db.query.users.findFirst({ where: eq(s.users.id, ctx.user.id) });
+  if (!user || !(await bcrypt.compare(String(form.get("password") ?? ""), user.passwordHash))) return { error: "Şifre hatalı." };
+  try {
+    await deleteTenant(ctx.tenant.id);
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+  const next = ctx.tenants.find((t) => t.id !== ctx.tenant.id);
+  if (next) {
+    await setSession(ctx.user.id, next.id);
+    redirect("/panel?silindi=firma");
+  }
+  await clearSession();
+  redirect("/giris?silindi=firma");
 }

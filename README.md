@@ -14,6 +14,8 @@ Gıda distribütörleri ve toptancılar için çoklu firmalı (multi-tenant) gü
 - **Ekip:** davet bağlantısıyla kullanıcı ekleme (7 gün geçerli, tek kullanımlık), rol değiştirme, kullanıcı çıkarma
 - **Sektörler:** firma kurulurken 10 sektörden biri seçilir (gıda, içecek, temizlik/kozmetik, FMCG/tütün, toptancı/cash & carry, ilaç/medikal depo, yapı malzemesi/hırdavat, oto yedek parça, tarım/yem/gübre, market zinciri). Kanal adları, ekran başlıkları, öne çıkan modüller (SKT/miat, çek ve senet portföyü, şube kırılımı, yavaş dönen stok) ve örnek veri sektöre göre değişir. Tanımlar `src/lib/sectors.ts` içinde
 - **Firma oluşturma:** `/kayit` sayfasından sektör seçerek firma açma, isteğe bağlı sektöre uygun örnek veri; Firma ayarlarından sektör değiştirme, örnek verileri silme ve yeni firma ekleme
+- **Hesap ve veri silme:** kullanıcı Hesabım sayfasından kendi hesabını, firma sahibi Firma ayarlarından firmayı ve tüm verisini silebilir; girişsiz bilgi sayfası `/hesap-silme`
+- **Yasal metinler:** `/gizlilik` (gizlilik politikası ve KVKK aydınlatma metni), `/kosullar` (kullanım koşulları). Şirket bilgileri `LEGAL_*` ortam değişkenlerinden gelir; avukat kontrolü sonrası `LEGAL_APPROVED=1` ile taslak uyarısı kalkar
 - **Çoklu firma ve roller:** her sorgu oturumdaki firmayla sınırlıdır; roller sahip, yönetici, saha personeli, izleyici (saha personeli yalnızca rakip fiyatı girer; izleyici veri giremez)
 
 ## Teknoloji

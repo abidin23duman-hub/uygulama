@@ -127,3 +127,12 @@ table.mid td{vertical-align:middle}
 .plans input{flex:none;width:16px;height:16px;margin-top:4px;accent-color:var(--ink)}
 .plans span{display:grid;gap:4px}.plans em{font-style:normal;font-size:22px;font-weight:800}.plans em small{font-size:13px;font-weight:500;color:var(--mute)}
 .plans small{color:var(--mute);font-size:12.5px}.plans ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}
+.legal{min-height:100vh;background:var(--panel);padding:32px 16px}
+.legal article{max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px clamp(18px,4vw,40px);line-height:1.65}
+.legal h1{font-size:clamp(26px,3vw,32px);letter-spacing:-.02em;margin:6px 0 4px;line-height:1.15}
+.legal h2{font-size:19px;margin:26px 0 8px}.legal h3{font-size:16px;margin:18px 0 6px}
+.legal li{margin:4px 0}.legal table{border-collapse:collapse;width:100%;font-size:14px}.legal td,.legal th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.legal hr{border:0;border-top:1px solid var(--line);margin:26px 0 12px}
+.danger{border:1px solid var(--bad);border-radius:10px;padding:14px;display:grid;gap:10px}
+.danger button[type=submit]{background:var(--bad)}
+.mt{margin-top:16px}
