@@ -5,7 +5,19 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
 
-const url = process.env.DATABASE_URL;
+// postgres.js, libpq'ya özgü channel_binding parametresini sunucuya ayar olarak gönderir ve Neon bunu reddeder;
+// Neon'un varsayılan bağlantı adresinde bu parametre bulunduğu için çıkarılır (TLS sslmode ile yine zorunlu kalır).
+function cleanUrl(raw) {
+  try {
+    const u = new URL(raw);
+    u.searchParams.delete("channel_binding");
+    return u.toString();
+  } catch {
+    return raw;
+  }
+}
+
+const url = process.env.DATABASE_URL && cleanUrl(process.env.DATABASE_URL);
 if (!url) {
   if (process.env.VERCEL) {
     console.warn("[migrate] DATABASE_URL tanımlı değil, migration atlandı. Vercel > Settings > Environment Variables bölümünden ekleyin.");
