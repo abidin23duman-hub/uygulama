@@ -29,7 +29,7 @@ export async function logout() {
 }
 
 export async function switchTenant(form: FormData) {
-  const ctx = await requireCtx();
+  const ctx = await requireCtx({ allowLocked: true });
   const tid = String(form.get("tenant") ?? "");
   if (await isMember(ctx.user.id, tid)) await setSession(ctx.user.id, tid);
   redirect(String(form.get("back") ?? "/panel").startsWith("/panel") ? String(form.get("back")) : "/panel");

@@ -1,6 +1,7 @@
 import {
   pgTable, uuid, text, timestamp, numeric, date, integer, bigserial, primaryKey, uniqueIndex, index, pgEnum, jsonb, boolean,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 
 const money = (name: string) => numeric(name, { precision: 16, scale: 2, mode: "number" });
 
@@ -21,6 +22,14 @@ export const tenants = pgTable("tenants", {
   sector: text("sector").notNull().default("gida"),
   // Firma örnek verilerle açıldıysa true; örnek veriler yalnızca bu durumda tek tuşla silinebilir
   demoData: boolean("demo_data").notNull().default(false),
+  // Abonelik: trial → active → (past_due | canceled). Erişim kuralı src/lib/billing.ts accessOf()
+  billingStatus: text("billing_status").notNull().default("trial"),
+  trialEndsAt: timestamp("trial_ends_at", { withTimezone: true }).notNull().default(sql`now() + interval '14 days'`),
+  paidUntil: timestamp("paid_until", { withTimezone: true }),
+  iyzicoSubscriptionRef: text("iyzico_subscription_ref").unique(),
+  iyzicoCustomerRef: text("iyzico_customer_ref"),
+  // Son kullanılan fatura bilgileri (ödeme formunu yeniden doldurmak için)
+  billingInfo: jsonb("billing_info").$type<Record<string, string>>(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -200,3 +209,22 @@ export const purchases = pgTable("purchases", {
 export type Erp = (typeof erpEnum.enumValues)[number];
 export type Channel = (typeof channelEnum.enumValues)[number];
 export type Role = (typeof roleEnum.enumValues)[number];
+
+/** Başlatılan ödeme formları: iyzico dönüşündeki token'ı firmaya ve plana bağlar. */
+export const billingCheckouts = pgTable("billing_checkouts", {
+  token: text("token").primaryKey(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  plan: text("plan").notNull(),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  completedAt: timestamp("completed_at", { withTimezone: true }),
+});
+
+/** Ödeme sağlayıcısından gelen bildirimler; aynı bildirim iki kez işlenmez (id = iyziReferenceCode). */
+export const billingEvents = pgTable("billing_events", {
+  id: text("id").primaryKey(),
+  tenantId: uuid("tenant_id").references(() => tenants.id, { onDelete: "set null" }),
+  type: text("type").notNull(),
+  payload: jsonb("payload").$type<Record<string, unknown>>().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
