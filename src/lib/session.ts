@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 
 export const SESSION_COOKIE = "pusula_oturum";
@@ -5,13 +6,37 @@ export const SESSION_DAYS = 7;
 
 export type SessionPayload = { uid: string; tid: string };
 
-function secret() {
-  const s = process.env.SESSION_SECRET;
-  if (!s || s.length < 32) {
-    if (process.env.NODE_ENV === "production") throw new Error(`SESSION_SECRET ${s ? `${s.length} karakter, ` : "tanımlı değil, "}en az 32 karakter olmalı (Vercel > Settings > Environment Variables)`);
-    return new TextEncoder().encode("gelistirme-icin-gecici-anahtar-uretimde-kullanmayin");
+let cachedKey: Uint8Array | undefined;
+let warned = false;
+
+/** Panodan yapıştırırken gelen boşluk ve tırnakları atar. */
+const clean = (v: string | undefined) => (v ?? "").trim().replace(/^['"]|['"]$/g, "").trim();
+
+/**
+ * Oturum imzalama anahtarı.
+ * - SESSION_SECRET 32+ karakterse doğrudan kullanılır.
+ * - Daha kısa ama 16+ karakterse SHA-256 ile 32 bayta genişletilir.
+ * - Hiç yoksa ya da çok kısaysa, üretimde girişin kilitlenmemesi için yalnızca sunucuda bulunan
+ *   DATABASE_URL'den (veritabanı şifresini içerir) türetilir ve logda uyarı verilir. Değer hiçbir zaman loglanmaz.
+ */
+function secret(): Uint8Array {
+  if (cachedKey) return cachedKey;
+  const s = clean(process.env.SESSION_SECRET);
+  if (s.length >= 32) return (cachedKey = new TextEncoder().encode(s));
+  if (s.length >= 16) return (cachedKey = new Uint8Array(createHash("sha256").update(`pusula-oturum:${s}`).digest()));
+  if (process.env.NODE_ENV !== "production") return (cachedKey = new TextEncoder().encode("gelistirme-icin-gecici-anahtar-uretimde-kullanmayin"));
+  const db = clean(process.env.DATABASE_URL);
+  if (!warned) {
+    warned = true;
+    const names = Object.keys(process.env).filter((k) => /SESS?[İI]?ON.?SECRET|SECRET.?SESS/i.test(k) && k !== "SESSION_SECRET");
+    console.warn(
+      `[oturum] SESSION_SECRET ${s ? `${s.length} karakter (en az 16, önerilen 32+)` : "tanımlı değil"}; anahtar DATABASE_URL'den türetildi. ` +
+        (names.length ? `Benzer adlı değişkenler: ${names.join(", ")}. ` : "") +
+        "Vercel > Settings > Environment Variables'da Production için SESSION_SECRET ekleyin.",
+    );
   }
-  return new TextEncoder().encode(s);
+  if (!db) throw new Error("SESSION_SECRET ve DATABASE_URL tanımlı değil; oturum anahtarı oluşturulamıyor");
+  return (cachedKey = new Uint8Array(createHash("sha256").update(`pusula-oturum-db:${db}`).digest()));
 }
 
 export async function signSession(p: SessionPayload) {
