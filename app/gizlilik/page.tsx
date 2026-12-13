@@ -48,10 +48,22 @@ export default function Privacy() {
       <ul>
         <li><b>Barındırma ve altyapı hizmet sağlayıcıları:</b> verilerin saklanması ve Hizmetin çalıştırılması için. [Sağlayıcı adı ve sunucu konumu yazılmalı.]</li>
         <li><b>iyzico Ödeme Hizmetleri A.Ş.:</b> abonelik ödemelerinin alınması için ad, soyad, e-posta, telefon, kimlik/vergi numarası ve fatura adresi.</li>
+        <li><b>Yapay zekâ hizmet sağlayıcısı (Anthropic PBC, Amerika Birleşik Devletleri):</b> yalnızca Müşteri yapay zekâ özelliklerini (asistan, günlük yorum, akıllı tahmin önerileri, belge okuma) kullandığında, isteğin cevaplanması için gereken firma verileri (soru metni, soruyla ilgili satış, cari, stok ve finans kayıtları, okutulan belge görüntüsü) bu sağlayıcıya gönderilir. Ayrıntılar aşağıda, &quot;Yapay zekâ özellikleri&quot; başlığında.</li>
         <li><b>Mali müşavir ve e-fatura hizmet sağlayıcısı:</b> fatura düzenlenmesi için.</li>
         <li><b>Yetkili kamu kurum ve kuruluşları:</b> yasal talep halinde.</li>
       </ul>
       <p>Sunucuların veya hizmet sağlayıcıların yurt dışında bulunması halinde aktarım, KVKK m.9 uyarınca yeterlilik kararı veya Kurulca ilan edilen standart sözleşmeler gibi uygun güvencelerle yapılır ve gerekli bildirimler Kişisel Verileri Koruma Kurumu&apos;na yapılır. [Altyapı yurt dışındaysa ülke ve güvence türü yazılmalı.]</p>
+
+      <h3>Yapay zekâ özellikleri</h3>
+      <p>Profesyonel ve Kurumsal paketlerdeki yapay zekâ özellikleri, Anthropic PBC&apos;nin Claude modellerini API üzerinden kullanır. Bu özellikler kullanıldığında:</p>
+      <ul>
+        <li>Gönderilen veriler, yalnızca o isteğe cevap üretmek için kullanılır. Anthropic&apos;in ticari kullanım koşulları gereği API üzerinden gönderilen veriler model eğitiminde kullanılmaz; sağlayıcı bu verileri kötüye kullanımı önlemek amacıyla sınırlı bir süre saklayabilir. [Güncel saklama süresi ve sözleşme hükümleri avukatla birlikte kontrol edilmeli.]</li>
+        <li>Asistan, verilere doğrudan erişemez; yalnızca o firmaya ait, soruyla ilgili özet kayıtlar sunucumuz tarafından sorgulanıp gönderilir. Başka bir firmanın verisi hiçbir istekte yer almaz.</li>
+        <li>Okutulan belge görüntüleri Pusula sunucularında saklanmaz; yalnızca kullanıcının onayladığı alanlar kaydedilir.</li>
+        <li>Yapay zekâ cevapları öneri niteliğindedir ve hata içerebilir; hiçbir kayıt kullanıcı onayı olmadan otomatik olarak değiştirilmez.</li>
+        <li>Sağlayıcı yurt dışında (ABD) bulunduğundan aktarım, KVKK m.9 uyarınca Kurulca ilan edilen standart sözleşmeler gibi uygun güvencelerle yapılır ve standart sözleşme imzalandıktan sonra 5 iş günü içinde Kişisel Verileri Koruma Kurumu&apos;na bildirilir. [Hangi güvencenin kullanılacağı avukatla belirlenmeli.]</li>
+        <li>Müşteri, yapay zekâ özelliklerini kullanmayarak bu aktarımın hiç yapılmamasını sağlayabilir; kullanmadığı sürece veriler bu sağlayıcıya gönderilmez.</li>
+      </ul>
 
       <h2>6. Saklama süreleri</h2>
       <ul>

@@ -45,6 +45,9 @@ export default function Terms() {
       <h2>5. ERP bağlantısı</h2>
       <p>Bağlayıcı ajan Müşterinin sunucusunda çalışır ve ERP veritabanından yalnızca okuma yapar. Bağlayıcının kurulumu, sunucu erişimi ve ERP lisans koşullarına uyum Müşterinin sorumluluğundadır.</p>
 
+      <h3>Yapay zekâ özellikleri</h3>
+      <p>Asistan, günlük yorum, akıllı tahmin önerileri ve belge okuma özellikleri yapay zekâ ile çalışır ve kullanıldıklarında ilgili veriler yurt dışındaki yapay zekâ hizmet sağlayıcısına gönderilir (<Link href="/gizlilik">Gizlilik politikası</Link>). Yapay zekâ çıktıları hata içerebilir; belge okumada okunan bilgiler kullanıcı onaylamadan kaydedilmez ve kontrol sorumluluğu Müşteriye aittir. Bu özellikler için firma başına günlük kullanım sınırı uygulanabilir.</p>
+
       <h2>6. Kullanım kuralları</h2>
       <p>Hizmet; hukuka aykırı amaçlarla, başkalarının haklarını ihlal edecek şekilde, sistemin güvenliğini veya işleyişini bozacak biçimde, tersine mühendislik yapılarak ya da otomatik araçlarla aşırı yük oluşturularak kullanılamaz. Bu kurallara aykırılık halinde Pusula erişimi askıya alabilir.</p>
 

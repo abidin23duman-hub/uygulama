@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 
 const ITEMS = [
   { href: "/panel", label: "Günün özeti", icon: "M3 12h4l3-8 4 16 3-8h4" },
+  { href: "/panel/asistan", label: "Asistan", icon: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" },
   { href: "/panel/satis", label: "Satış", icon: "M4 20V10M10 20V4M16 20v-7M22 20H2" },
   { href: "/panel/finans", label: "Finans", icon: "M3 7h18v12H3zM3 11h18M7 15h3" },
   { href: "/panel/stok", label: "Stok", icon: "M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9" },

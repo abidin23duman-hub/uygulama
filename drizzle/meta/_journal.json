@@ -50,6 +50,13 @@
       "when": 1797067966027,
       "tag": "0006_demo_talepleri",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797165046751,
+      "tag": "0007_yapay_zeka",
+      "breakpoints": true
     }
   ]
 }

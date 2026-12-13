@@ -136,3 +136,16 @@ table.mid td{vertical-align:middle}
 .danger{border:1px solid var(--bad);border-radius:10px;padding:14px;display:grid;gap:10px}
 .danger button[type=submit]{background:var(--bad)}
 .mt{margin-top:16px}
+/* Yapay zekâ */
+.aitext p{margin:0 0 8px}.aitext ul{margin:0 0 8px;padding-left:20px}.aitext li{margin:3px 0}.aitext>:last-child{margin-bottom:0}
+.chat{display:grid;gap:12px}
+.chat .q{justify-self:end;max-width:min(85%,640px);background:var(--ink);color:var(--bg);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px;white-space:pre-wrap}
+.chat .a{max-width:min(100%,760px);background:var(--panel);border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:15px;line-height:1.55}
+.chat .a.err{color:var(--bad);background:transparent;border:1px solid var(--bad)}
+.ask{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
+.ask textarea{flex:1;min-height:48px;max-height:180px;font:inherit;font-size:15px;line-height:1.45;resize:vertical}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sugg button{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:13.5px;min-height:36px;padding:6px 12px;border-radius:999px;text-align:left}
+.dots::after{content:"…";animation:dots 1.2s steps(4) infinite;display:inline-block;width:1.2em;overflow:hidden;vertical-align:bottom}
+@keyframes dots{0%{width:0}100%{width:1.2em}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

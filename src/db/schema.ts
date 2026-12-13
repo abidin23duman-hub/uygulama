@@ -244,3 +244,16 @@ export const demoRequests = pgTable("demo_requests", {
   status: text("status").notNull().default("yeni"), // yeni | gorusuldu
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("demo_requests_created").on(t.createdAt)]);
+
+/**
+ * Yapay zekâ kullanımı: firma, gün ve özellik başına istek ve token sayısı.
+ * Günlük sınır (AI_DAILY_LIMIT) ve maliyet takibi için.
+ */
+export const aiUsage = pgTable("ai_usage", {
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  day: date("day", { mode: "string" }).notNull(),
+  feature: text("feature").notNull(), // soru | yorum | tahmin | belge
+  requests: integer("requests").notNull().default(0),
+  inputTokens: integer("input_tokens").notNull().default(0),
+  outputTokens: integer("output_tokens").notNull().default(0),
+}, (t) => [primaryKey({ columns: [t.tenantId, t.day, t.feature] })]);
