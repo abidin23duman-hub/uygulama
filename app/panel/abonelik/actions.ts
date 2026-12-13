@@ -20,10 +20,11 @@ const Billing = z.object({
   company: z.string().trim().min(2, "Fatura unvanını girin").max(120),
   phone: z.string().transform((v) => v.replace(/[\s()-]/g, "")).pipe(z.string().regex(/^(\+90|0)?5\d{9}$/, "Cep telefonunu 05xx xxx xx xx biçiminde girin")),
   taxId: z.string().trim().regex(/^\d{10,11}$/, "VKN (10 hane) veya TCKN (11 hane) girin"),
+  taxOffice: z.string().trim().min(2, "Vergi dairesini girin").max(60),
   address: z.string().trim().min(8, "Fatura adresini girin").max(300),
   city: z.string().trim().min(2, "Şehri girin").max(40),
 });
-const FIELDS = ["plan", "name", "surname", "company", "phone", "taxId", "address", "city"];
+const FIELDS = ["plan", "name", "surname", "company", "phone", "taxId", "taxOffice", "address", "city"];
 
 async function baseUrl() {
   const pub = publicUrl();
