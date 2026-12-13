@@ -28,9 +28,9 @@ export default function Terms() {
       <h2>3. Deneme, abonelik ve ödeme</h2>
       <ul>
         <li>Her yeni firma {trialDays()} günlük ücretsiz deneme ile başlar. Deneme sonunda abonelik başlatılmazsa panele erişim durur; veriler silinmez.</li>
-        <li>Abonelik aylıktır ve iptal edilene kadar her ay aynı gün, kayıtlı karttan otomatik yenilenir. Güncel planlar: {plans().map((p) => `${p.name} ${p.price.toLocaleString("tr-TR")} ₺`).join(", ")} (aylık, KDV hariç). Fiyat değişiklikleri en az 30 gün önceden bildirilir.</li>
+        <li>Abonelik aylıktır ve iptal edilene kadar her ay aynı gün, kayıtlı karttan otomatik yenilenir. Güncel planlar: {plans().map((p) => `${p.name} ${p.price.toLocaleString("tr-TR")} ₺`).join(", ")} (aylık, KDV hariç). Ücret değişiklikleri madde 10.4&apos;e göre uygulanır.</li>
         <li>Ödemeler iyzico aracılığıyla alınır; kart bilgileri Pusula tarafından saklanmaz.</li>
-        <li>Abonelik, web panelindeki Abonelik sayfasından istenildiği zaman iptal edilebilir. İptal, ödenmiş dönemin sonunda geçerli olur ve kalan süre için ücret iadesi yapılmaz.</li>
+        <li>Abonelik, web panelindeki Abonelik sayfasından istenildiği zaman iptal edilebilir. İptal, ödenmiş dönemin sonunda geçerli olur ve kalan süre için ücret iadesi yapılmaz (madde 10.3&apos;teki durum saklıdır).</li>
         <li>Yenileme ödemesi alınamazsa 3 günlük ek sürenin sonunda erişim durdurulur.</li>
         <li>Mobil uygulamalar üzerinden satın alma yapılmaz; abonelik yalnızca web üzerinden yönetilir.</li>
       </ul>
@@ -63,8 +63,11 @@ export default function Terms() {
       <h2>9. Fesih</h2>
       <p>Müşteri aboneliği iptal ederek veya firmayı silerek sözleşmeyi dilediği zaman sona erdirebilir. Pusula, bu koşulların esaslı ihlali halinde yazılı bildirimle sözleşmeyi feshedebilir.</p>
 
-      <h2>10. Değişiklikler</h2>
-      <p>Bu koşullar güncellenebilir; önemli değişiklikler yürürlüğe girmeden en az 15 gün önce e-postayla bildirilir. Değişiklikten sonra Hizmeti kullanmaya devam etmek yeni koşulların kabulü anlamına gelir.</p>
+      <h2>10. Sözleşme ve koşullarda değişiklikler</h2>
+      <p><b>10.1. Genel değişiklikler:</b> Pusula, Hizmetin geliştirilmesi, yeni özellikler eklenmesi, güvenlik güncellemeleri veya mevzuata uyum sağlanması amacıyla bu Koşullarda zaman zaman değişiklik yapabilir. Kullanıcının mevcut haklarını daraltmayan veya ek mali yükümlülük getirmeyen teknik ve operasyonel güncellemeler, Hizmet üzerinde yayımlandığı tarihte yürürlüğe girer.</p>
+      <p><b>10.2. Esaslı değişiklikler ve bildirim:</b> Kullanıcının hak ve yükümlülüklerini esaslı şekilde etkileyen (hizmet kapsamının daraltılması, sorumluluk sınırlarının değiştirilmesi gibi) değişiklikler, yürürlüğe girme tarihinden en az 15 (on beş) gün önce Kullanıcının sistemde kayıtlı e-posta adresine bildirilir ve/veya Hizmet girişinde onayına sunulur.</p>
+      <p><b>10.3. İtiraz, fesih ve kabul:</b> Kullanıcı, 10.2. madde kapsamındaki esaslı değişiklikleri kabul etmemesi halinde, değişikliğin yürürlüğe gireceği tarihe kadar yazılı bildirimde bulunarak sözleşmeyi herhangi bir cezai şart ödemeksizin feshetme ve verilerini dışa aktarma hakkına sahiptir. Bu durumda, varsa peşin ödenmiş ancak kullanılmamış abonelik süresine isabet eden bedel Kullanıcıya iade edilir. Kullanıcının bu süre içinde fesih bildiriminde bulunmaması ve bildirimde belirtilen tarihten sonra Hizmeti kullanmaya devam etmesi, yeni koşulları kabul ettiği anlamına gelir.</p>
+      <p><b>10.4. Ücret değişiklikleri:</b> Abonelik ücretlerinde yapılacak artışlar, aksi taraflarca yazılı olarak kararlaştırılmadıkça mevcut abonelik dönemi içinde uygulanmaz; yalnızca takip eden yenileme döneminden itibaren geçerli olur ve yenileme tarihinden en az 15 (on beş) gün önce e-posta ile bildirilir.</p>
 
       <h2>11. Uygulanacak hukuk ve yetki</h2>
       <p>Bu koşullara Türk hukuku uygulanır. Uyuşmazlıklarda {l.court} mahkemeleri ve icra daireleri yetkilidir.</p>

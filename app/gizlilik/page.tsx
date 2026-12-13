@@ -46,13 +46,14 @@ export default function Privacy() {
 
       <h2>5. Aktarım</h2>
       <ul>
-        <li><b>Barındırma ve altyapı hizmet sağlayıcıları:</b> verilerin saklanması ve Hizmetin çalıştırılması için. [Sağlayıcı adı ve sunucu konumu yazılmalı.]</li>
+        <li><b>Barındırma ve altyapı hizmet sağlayıcıları:</b> Hizmetin çalıştırılması için Vercel Inc. (ABD) ve verilerin saklandığı veritabanı için Neon (sunucular Frankfurt, Almanya / Avrupa Birliği). Bu sağlayıcılar verileri yalnızca bizim talimatımızla, veri işleyen sıfatıyla işler.</li>
         <li><b>iyzico Ödeme Hizmetleri A.Ş.:</b> abonelik ödemelerinin alınması için ad, soyad, e-posta, telefon, kimlik/vergi numarası ve fatura adresi.</li>
         <li><b>Yapay zekâ hizmet sağlayıcısı (Anthropic PBC, Amerika Birleşik Devletleri):</b> yalnızca Müşteri yapay zekâ özelliklerini (asistan, günlük yorum, akıllı tahmin önerileri, belge okuma) kullandığında, isteğin cevaplanması için gereken firma verileri (soru metni, soruyla ilgili satış, cari, stok ve finans kayıtları, okutulan belge görüntüsü) bu sağlayıcıya gönderilir. Ayrıntılar aşağıda, &quot;Yapay zekâ özellikleri&quot; başlığında.</li>
         <li><b>Mali müşavir ve e-fatura hizmet sağlayıcısı:</b> fatura düzenlenmesi için.</li>
         <li><b>Yetkili kamu kurum ve kuruluşları:</b> yasal talep halinde.</li>
       </ul>
-      <p>Sunucuların veya hizmet sağlayıcıların yurt dışında bulunması halinde aktarım, KVKK m.9 uyarınca yeterlilik kararı veya Kurulca ilan edilen standart sözleşmeler gibi uygun güvencelerle yapılır ve gerekli bildirimler Kişisel Verileri Koruma Kurumu&apos;na yapılır. [Altyapı yurt dışındaysa ülke ve güvence türü yazılmalı.]</p>
+      <h3>Yurt dışına aktarım</h3>
+      <p>Hizmet yurt dışındaki altyapı üzerinde çalıştığından, Hizmeti kullanırken işlenen kişisel veriler (kimlik, iletişim, müşteri işlem ve işlem güvenliği verileri ile Müşteri firmaların panele yüklediği veriler) <b>Amerika Birleşik Devletleri</b>&apos;ne (Vercel Inc., uygulama sunucuları) ve <b>Almanya</b>&apos;ya (Neon, Frankfurt veritabanı sunucuları) aktarılmaktadır. Kişisel Verileri Koruma Kurulu tarafından bu ülkeler hakkında verilmiş bir yeterlilik kararı bulunmadığından aktarım, KVKK m.9/4 uyarınca Kurulca ilan edilen <b>standart sözleşme</b> (veri sorumlusundan veri işleyene aktarım) güvencesine dayanılarak yapılır. Standart sözleşme, imzaların tamamlanmasından itibaren 5 iş günü içinde Kişisel Verileri Koruma Kurumu&apos;na bildirilir.</p>
 
       <h3>Yapay zekâ özellikleri</h3>
       <p>Profesyonel ve Kurumsal paketlerdeki yapay zekâ özellikleri, Anthropic PBC&apos;nin Claude modellerini API üzerinden kullanır. Bu özellikler kullanıldığında:</p>
