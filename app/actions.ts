@@ -18,7 +18,7 @@ export async function login(_: LoginState, form: FormData): Promise<LoginState> 
   const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
   if (!user || !ok) return { error: "E-posta veya şifre hatalı.", email };
   const m = await db.query.memberships.findFirst({ where: eq(schema.memberships.userId, user.id) });
-  if (!m) return { error: "Bu kullanıcı henüz bir firmaya bağlı değil.", email };
+  if (!m) return { error: "Bu hesaba bağlı bir firma yok. Kayıt sayfasından aynı e-posta ve şifreyle firmanızı oluşturabilirsiniz.", email };
   await setSession(user.id, m.tenantId);
   redirect("/panel");
 }

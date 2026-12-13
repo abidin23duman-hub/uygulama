@@ -8,7 +8,7 @@ export type SessionPayload = { uid: string; tid: string };
 function secret() {
   const s = process.env.SESSION_SECRET;
   if (!s || s.length < 32) {
-    if (process.env.NODE_ENV === "production") throw new Error("SESSION_SECRET en az 32 karakter olmalı");
+    if (process.env.NODE_ENV === "production") throw new Error(`SESSION_SECRET ${s ? `${s.length} karakter, ` : "tanımlı değil, "}en az 32 karakter olmalı (Vercel > Settings > Environment Variables)`);
     return new TextEncoder().encode("gelistirme-icin-gecici-anahtar-uretimde-kullanmayin");
   }
   return new TextEncoder().encode(s);
