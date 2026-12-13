@@ -8,13 +8,19 @@ import { channelsFor, channelWord, sectorOf } from "@/lib/sectors";
 import { Bars, Card, Chip, Delta, Kpi, Legend, Table } from "@/components/ui";
 import { LineChart } from "@/components/charts";
 import { PageHead } from "@/components/header";
+import { canImport } from "@/lib/auth";
+import { aiGate } from "@/lib/ai/config";
+import { cached, type Comment } from "@/lib/ai/insights";
+import { DailyComment } from "./yorum";
 
 export const metadata: Metadata = { title: "Günün özeti" };
+// Günün yorumu ilk açılışta üretilir
+export const maxDuration = 60;
 
 type Alert = { kind: "ok" | "warn" | "bad"; title: string; text: string };
 
 export default async function Overview() {
-  const { tenant } = await requireCtx();
+  const { tenant, access, role } = await requireCtx();
   const sec = sectorOf(tenant.sector), CHANNELS = channelsFor(sec), party = sec.party.one.toLocaleLowerCase("tr-TR");
   const tid = tenant.id, today = todayTR(), ref = addDays(today, -1), from30 = addDays(ref, -29);
   const [daily, s30, ly30, target, custs, accounts, items, lots] = await Promise.all([
@@ -32,6 +38,8 @@ export default async function Overview() {
     return (<><PageHead title="Günün özeti" sub="Henüz veri yok" /><Card title="Başlamak için satış verisi yükleyin" note="Veri kaynakları sayfasından Excel veya CSV dosyası yükleyebilir ya da ERP bağlantısı kurabilirsiniz.">{null}</Card></>);
   }
 
+  const ai = aiGate(tenant, access);
+  const comment = ai.ok ? await cached<Comment>(tid, "yorum") : null;
   const run = monthRun(daily, ref, target);
   const yest = daily.get(ref) ?? 0, yestLy = daily.get(lastYear(ref)) ?? 0;
   const cash = accounts.reduce((a, b) => a + b.balance, 0);
@@ -74,6 +82,11 @@ export default async function Overview() {
           : <Kpi label={`En yüksek cirolu ${party}, 30 gün`} value={topCust[0]?.name ?? "—"} sub={topCust[0] ? `${tlc(topCust[0].v)}, pay ${pct(topCust[0].v / (s30.total || 1))}` : ""} />}
         <Kpi label="Brüt marj, 30 gün" value={s30.margin == null ? "—" : pct(s30.margin)} sub={s30.margin == null ? "Maliyet verisi yok" : `Brüt kâr ${tlc(s30.total * s30.margin)}`} />
       </div>
+      {ai.ok && (
+        <Card title="Günün yorumu" className="mb">
+          <DailyComment initial={comment ? { comment: comment.content, at: comment.createdAt.toISOString() } : null} canRefresh={canImport(role)} />
+        </Card>
+      )}
       <div className="r2">
         <Card title={`${monthName(ref)}, hedefin ${gap >= 0 ? pct(gap) + " önünde" : pct(-gap) + " gerisinde"} gidiyor`} note={target ? "Kümülatif ciro ve girilen aylık hedef." : `Kümülatif ciro. Hedef girilmediği için geçen yılın ${monthName(ref)} ayının %42 fazlası kullanıldı.`}>
           <Legend items={[{ name: "Bu ay", color: "var(--acc)" }, { name: "Tahmin", color: "var(--acc)", dashed: true }, { name: "Hedef", color: "var(--ink)", dashed: true }, { name: "Geçen yıl", color: "var(--ly)" }]} />

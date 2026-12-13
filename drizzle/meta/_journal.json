@@ -50,6 +50,27 @@
       "when": 1797067966027,
       "tag": "0006_demo_talepleri",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797165046751,
+      "tag": "0007_yapay_zeka",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797165387556,
+      "tag": "0008_yapay_zeka_yorum",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797165701932,
+      "tag": "0009_belge_okuma",
+      "breakpoints": true
     }
   ]
 }

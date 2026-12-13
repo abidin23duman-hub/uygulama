@@ -244,3 +244,42 @@ export const demoRequests = pgTable("demo_requests", {
   status: text("status").notNull().default("yeni"), // yeni | gorusuldu
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("demo_requests_created").on(t.createdAt)]);
+
+/**
+ * Yapay zekâ kullanımı: firma, gün ve özellik başına istek ve token sayısı.
+ * Günlük sınır (AI_DAILY_LIMIT) ve maliyet takibi için.
+ */
+export const aiUsage = pgTable("ai_usage", {
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  day: date("day", { mode: "string" }).notNull(),
+  feature: text("feature").notNull(), // soru | yorum | tahmin | belge
+  requests: integer("requests").notNull().default(0),
+  inputTokens: integer("input_tokens").notNull().default(0),
+  outputTokens: integer("output_tokens").notNull().default(0),
+}, (t) => [primaryKey({ columns: [t.tenantId, t.day, t.feature] })]);
+
+/** Yapay zekânın ürettiği günlük metinler (günlük yorum, tahmin önerileri). Firma, gün ve tür başına bir kayıt. */
+export const aiInsights = pgTable("ai_insights", {
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  day: date("day", { mode: "string" }).notNull(),
+  kind: text("kind").notNull(), // yorum | tahmin
+  content: jsonb("content").$type<Record<string, unknown>>().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.tenantId, t.day, t.kind] })]);
+
+/**
+ * Yapay zekâ ile okunup kullanıcının onayladığı belgeler (fatura, irsaliye, çek/senet, rakip fiyat).
+ * Görüntünün kendisi saklanmaz; yalnızca onaylanan alanlar. İrsaliyeler teslimat kaydı olarak burada tutulur.
+ */
+export const documents = pgTable("documents", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(), // fatura | irsaliye | cek | rakip
+  docDate: date("doc_date", { mode: "string" }),
+  party: text("party"),
+  amount: money("amount"),
+  summary: text("summary").notNull(),
+  data: jsonb("data").$type<Record<string, unknown>>().notNull(),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("documents_tenant").on(t.tenantId, t.createdAt)]);
