@@ -266,3 +266,20 @@ export const aiInsights = pgTable("ai_insights", {
   content: jsonb("content").$type<Record<string, unknown>>().notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [primaryKey({ columns: [t.tenantId, t.day, t.kind] })]);
+
+/**
+ * Yapay zekâ ile okunup kullanıcının onayladığı belgeler (fatura, irsaliye, çek/senet, rakip fiyat).
+ * Görüntünün kendisi saklanmaz; yalnızca onaylanan alanlar. İrsaliyeler teslimat kaydı olarak burada tutulur.
+ */
+export const documents = pgTable("documents", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(), // fatura | irsaliye | cek | rakip
+  docDate: date("doc_date", { mode: "string" }),
+  party: text("party"),
+  amount: money("amount"),
+  summary: text("summary").notNull(),
+  data: jsonb("data").$type<Record<string, unknown>>().notNull(),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("documents_tenant").on(t.tenantId, t.createdAt)]);

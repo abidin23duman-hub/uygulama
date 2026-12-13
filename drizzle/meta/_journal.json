@@ -64,6 +64,13 @@
       "when": 1797165387556,
       "tag": "0008_yapay_zeka_yorum",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797165701932,
+      "tag": "0009_belge_okuma",
+      "breakpoints": true
     }
   ]
 }
