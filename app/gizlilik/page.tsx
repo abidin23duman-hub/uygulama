@@ -24,13 +24,16 @@ export default function Privacy() {
       <table>
         <thead><tr><th>Kategori</th><th>Veriler</th></tr></thead>
         <tbody>
-          <tr><td>Kimlik</td><td>Ad, soyad; fatura için T.C. kimlik veya vergi kimlik numarası</td></tr>
+          <tr><td>Kimlik</td><td>Ad, soyad; fatura için T.C. kimlik veya vergi kimlik numarası ve vergi dairesi</td></tr>
           <tr><td>İletişim</td><td>E-posta adresi, cep telefonu, fatura adresi</td></tr>
           <tr><td>Müşteri işlem</td><td>Firma ve üyelik bilgileri, rol, davetler, abonelik planı ve durumu, fatura unvanı</td></tr>
           <tr><td>İşlem güvenliği</td><td>Şifre (geri döndürülemez biçimde özetlenmiş), oturum çerezi, IP adresi, giriş ve işlem kayıtları</td></tr>
           <tr><td>Finans</td><td>Ödeme işlem referansları. Kart bilgileri Pusula tarafından görülmez ve saklanmaz; doğrudan ödeme kuruluşu iyzico tarafından alınır.</td></tr>
         </tbody>
       </table>
+
+      <h3>Demo talebi</h3>
+      <p>Demo talep formunda paylaştığınız ad soyad, firma, e-posta, telefon ile isteğe bağlı sektör, ERP, şehir ve not bilgileri ve kötüye kullanımı önlemek için IP adresiniz; talebinizi değerlendirmek, sizinle iletişime geçmek ve demo sunmak amacıyla işlenir. Hukuki sebep, sözleşmenin kurulması (KVKK m.5/2-c) ve meşru menfaattir (m.5/2-f). Bu bilgiler talep tarihinden itibaren 1 yıl saklanır ve süre sonunda silinir; bir uyuşmazlık varsa ilgili kayıtlar zamanaşımı süresi boyunca tutulabilir.</p>
 
       <h2>3. İşleme amaçları ve hukuki sebepler</h2>
       <ul>
@@ -46,18 +49,22 @@ export default function Privacy() {
 
       <h2>5. Aktarım</h2>
       <ul>
-        <li><b>Barındırma ve altyapı hizmet sağlayıcıları:</b> verilerin saklanması ve Hizmetin çalıştırılması için. [Sağlayıcı adı ve sunucu konumu yazılmalı.]</li>
+        <li><b>Vercel Inc. (ABD merkezli):</b> Hizmetin barındırılması ve çalıştırılması için; sunucu bölgesi Frankfurt, Almanya.</li>
+        <li><b>Neon (veritabanı hizmeti):</b> verilerin saklanması için; sunucu konumu Frankfurt, Almanya.</li>
         <li><b>iyzico Ödeme Hizmetleri A.Ş.:</b> abonelik ödemelerinin alınması için ad, soyad, e-posta, telefon, kimlik/vergi numarası ve fatura adresi.</li>
         <li><b>Mali müşavir ve e-fatura hizmet sağlayıcısı:</b> fatura düzenlenmesi için.</li>
         <li><b>Yetkili kamu kurum ve kuruluşları:</b> yasal talep halinde.</li>
       </ul>
-      <p>Sunucuların veya hizmet sağlayıcıların yurt dışında bulunması halinde aktarım, KVKK m.9 uyarınca yeterlilik kararı veya Kurulca ilan edilen standart sözleşmeler gibi uygun güvencelerle yapılır ve gerekli bildirimler Kişisel Verileri Koruma Kurumu&apos;na yapılır. [Altyapı yurt dışındaysa ülke ve güvence türü yazılmalı.]</p>
+      <p>Bu sağlayıcılar nedeniyle kişisel verileriniz yurt dışına aktarılmaktadır. {l.sccSigned
+        ? "Aktarım, KVKK m.9/4-c uyarınca Kurul tarafından ilan edilen standart sözleşmeye dayanılarak yapılır ve sözleşme Kişisel Verileri Koruma Kurumu'na bildirilmiştir."
+        : "[Aktarım güvencesi: standart sözleşmeler imzalanıp Kurum'a bildirildikten sonra LEGAL_SCC_SIGNED=1 yapılmalı.]"}</p>
 
       <h2>6. Saklama süreleri</h2>
       <ul>
         <li>Hesap ve üyelik verileri: hesap silinene kadar; silme talebinde derhal silinir.</li>
         <li>Firma verileri: firma silinene kadar; Müşteri firmayı silebilir veya sözleşme sona erdiğinde talep halinde silinir.</li>
         <li>Fatura ve muhasebe kayıtları: 10 yıl.</li>
+        <li>Demo talepleri: talep tarihinden itibaren 1 yıl.</li>
         <li>Erişim ve işlem güvenliği kayıtları: 2 yıl.</li>
         <li>Yedekler: en geç 30 gün içinde yenileriyle değiştirilerek silinir.</li>
       </ul>
