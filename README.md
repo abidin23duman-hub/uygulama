@@ -19,6 +19,7 @@ Gıda distribütörleri ve toptancılar için çoklu firmalı (multi-tenant) gü
 - **Yapay zekâ (Profesyonel ve Kurumsal paketler, deneme süresinde de açık):** Claude API ile çalışır, `ANTHROPIC_API_KEY` yoksa ekranlarda bilgi mesajı görünür ve başka hiçbir şey etkilenmez. Firma başına günlük sınırlar ve token kullanımı `ai_usage` tablosunda tutulur (`AI_DAILY_LIMIT*`).
   - **Asistan** (`/panel/asistan`): "Bu ay en çok hangi müşterinin ödemesi gecikti?" gibi Türkçe sorular. Model SQL yazmaz; yalnızca okuyan ve oturumdaki firmaya sınırlı hazır sorgu araçlarını çağırır (`src/lib/ai/tools.ts`)
   - **Günün yorumu** (Günün özeti): dün, son 7 gün, kanal, müşteri ve ürün hareketlerinden üretilen 3-5 maddelik açıklama ve bugünkü öneri. Günde bir kez üretilip `ai_insights` tablosunda saklanır; yönetici yeniletebilir
+  - **Akıllı tahmin** (`/panel/tahmin`): stok tükenme tarihi ve sipariş önerisi (son 14/42 gün tüketimi, geçen yıla göre mevsim düzeltmesi), siparişi geciken veya alımı azalan müşteriler, 0-100 tahsilat riski puanı. Hesaplar kurallıdır ve anahtar olmadan da çalışır (`src/lib/forecast.ts`); yapay zekâ bunlardan günün 3-5 eylem önerisini yazar
 - **Çoklu firma ve roller:** her sorgu oturumdaki firmayla sınırlıdır; roller sahip, yönetici, saha personeli, izleyici (saha personeli yalnızca rakip fiyatı girer; izleyici veri giremez)
 
 ## Teknoloji
