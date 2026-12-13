@@ -257,3 +257,12 @@ export const aiUsage = pgTable("ai_usage", {
   inputTokens: integer("input_tokens").notNull().default(0),
   outputTokens: integer("output_tokens").notNull().default(0),
 }, (t) => [primaryKey({ columns: [t.tenantId, t.day, t.feature] })]);
+
+/** Yapay zekânın ürettiği günlük metinler (günlük yorum, tahmin önerileri). Firma, gün ve tür başına bir kayıt. */
+export const aiInsights = pgTable("ai_insights", {
+  tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "cascade" }),
+  day: date("day", { mode: "string" }).notNull(),
+  kind: text("kind").notNull(), // yorum | tahmin
+  content: jsonb("content").$type<Record<string, unknown>>().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.tenantId, t.day, t.kind] })]);

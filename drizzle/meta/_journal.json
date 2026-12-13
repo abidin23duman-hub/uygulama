@@ -57,6 +57,13 @@
       "when": 1797165046751,
       "tag": "0007_yapay_zeka",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797165387556,
+      "tag": "0008_yapay_zeka_yorum",
+      "breakpoints": true
     }
   ]
 }

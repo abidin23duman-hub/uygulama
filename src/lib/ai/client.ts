@@ -1,5 +1,7 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type { z } from "zod";
 import type { BetaMessage, MessageCreateParamsNonStreaming } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { aiKey, aiModel, type AiFeature } from "./config";
 import { addTokens } from "./usage";
@@ -59,3 +61,16 @@ export async function create(tid: string, feature: AiFeature, params: Params): P
 }
 
 export const textOf = (m: BetaMessage) => m.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("").trim();
+
+/** Yapılandırılmış (JSON şemalı) cevap: çıktı şemaya uymazsa hata verir. */
+export async function createJson<T>(tid: string, feature: AiFeature, schema: z.ZodType<T>, params: Omit<Params, "output_config"> & { effort?: "low" | "medium" | "high" }): Promise<T> {
+  const { effort = "low", ...rest } = params;
+  const res = await create(tid, feature, { ...rest, output_config: { effort, format: betaZodOutputFormat(schema) } });
+  if (res.stop_reason === "max_tokens") throw new AiError("api", "Cevap yarıda kesildi. Lütfen tekrar deneyin.");
+  try {
+    return schema.parse(JSON.parse(textOf(res)));
+  } catch (e) {
+    console.error("[yapay-zeka] JSON cevabı okunamadı", e);
+    throw new AiError("api", "Yapay zekâ cevabı okunamadı. Lütfen tekrar deneyin.");
+  }
+}
