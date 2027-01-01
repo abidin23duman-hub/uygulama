@@ -5,8 +5,17 @@ import { channelWord, sectorOf } from "@/lib/sectors";
 const tr = (n: number) => n.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** Firmanın sektörüne göre kanal ve örnek adlarıyla satış yükleme şablonu. */
-export async function GET() {
+export async function GET(req: Request) {
   const { tenant } = await requireCtx();
+  const tur = new URL(req.url).searchParams.get("tur");
+  if (tur === "alacak" || tur === "stok") {
+    const csv = tur === "alacak"
+      ? "müşteri;0-30;31-60;61-90;90+\r\nÖrnek Market;12.500,00;4.000,00;0,00;1.250,00"
+      : `ürün;parti;son kullanma tarihi;miktar;tutar\r\nÖrnek Ürün;P-001;${addDays(todayTR(), 45)};120;3.600,00`;
+    return new Response("\uFEFF" + csv, {
+      headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="pusula-${tur}-sablonu.csv"` },
+    });
+  }
   const sec = sectorOf(tenant.sector), d = addDays(todayTR(), -1);
   const pick = (ch: "zincir" | "yerel" | "horeca", i: number) => {
     const cust = sec.demo.customers.find((c) => c[1] === ch)![0];

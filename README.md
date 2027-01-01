@@ -67,6 +67,8 @@ Demo girişleri (şifre hepsinde `demo1234`):
 
 İlk satır başlık olmalı. Zorunlu sütunlar `tarih`, `kanal`, `tutar`; isteğe bağlı `müşteri`, `ürün`, `maliyet`. Tarih `YYYY-AA-GG` veya `GG.AA.YYYY`; tutarlar `1.234,56` veya `1234.56` yazılabilir. Dosyadaki günlerin eski kayıtları yenileriyle değiştirilir, aynı dosyanın iki kez yüklenmesi çift saymaz. Şablon panelden indirilebilir.
 
+Alacak yaşlandırma (müşteri + 0-30/31-60/61-90/90+ sütunları, ya da müşteri + fatura tarihi + kalan tutar) ve stok (ürün, son kullanma tarihi, miktar, tutar) dosyaları aynı ekrandan yüklenir. Bu iki dosya o anki durumun tamamıdır ve öncekinin yerine geçer.
+
 ## ERP bağlantıları
 
 ERP veritabanları genellikle müşterinin kendi sunucusundadır. Bu yüzden `connector/` klasöründeki **Pusula Bağlayıcı** müşterinin sunucusuna kurulur, veriyi salt okunur sorgularla okur ve firmaya özel API anahtarıyla aşağıdaki uçlara gönderir. Kurulum için [connector/README.md](connector/README.md).
