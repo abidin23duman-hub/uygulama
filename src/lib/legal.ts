@@ -13,4 +13,6 @@ export const legal = () => ({
   court: v("LEGAL_COURT", "İstanbul (Merkez)"),
   updated: v("LEGAL_UPDATED", "13 Aralık 2026"),
   approved: process.env.LEGAL_APPROVED === "1",
+  // Yurt dışı aktarım için standart sözleşmeler imzalanıp Kurum'a bildirildiyse 1
+  sccSigned: process.env.LEGAL_SCC_SIGNED === "1",
 });

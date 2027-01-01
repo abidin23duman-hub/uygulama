@@ -13,10 +13,10 @@ export default function Terms() {
   const l = legal();
   return (
     <LegalPage title="Kullanım koşulları">
-      <p>Bu koşullar, <b>{l.company}</b> (&quot;Pusula&quot;) ile Pusula yönetim panelini (web ve mobil uygulamalar, &quot;Hizmet&quot;) kullanan firma (&quot;Müşteri&quot;) ve Müşterinin yetkilendirdiği kullanıcılar arasındaki ilişkiyi düzenler. Hesap oluşturarak veya Hizmeti kullanarak bu koşulları kabul etmiş olursunuz.</p>
+      <p>Bu koşullar, <b>{l.company}</b> (&quot;Pusula&quot;) ile Pusula yönetim panelini (web ve mobil uygulamalar, &quot;Hizmet&quot;) kullanan firma (&quot;Müşteri&quot;) ve Müşterinin yetkilendirdiği kullanıcılar arasındaki ilişkiyi düzenler. Hesap oluşturarak veya Hizmeti kullanarak bu koşulları ve ekindeki <Link href="/veri-isleme">Veri işleme sözleşmesi</Link>ni kabul etmiş olursunuz.</p>
 
       <h2>1. Hizmet</h2>
-      <p>Pusula; satış, finans, stok, piyasa ve hedef verilerini tek panelde gösteren, ERP sistemleri ve dosya yükleme ile beslenen bulut tabanlı bir yönetim panelidir. Hizmet ticari amaçla, tacir veya esnaf niteliğindeki firmalara sunulur; tüketici işlemi değildir.</p>
+      <p>Pusula; satış, finans, stok, piyasa ve hedef verilerini tek panelde gösteren, ERP sistemleri ve dosya yükleme ile beslenen bulut tabanlı bir yönetim panelidir. Hizmet ticari amaçla, tacir veya esnaf niteliğindeki firmalara sunulur. Abonelik başlatılırken vergi numarası (şahıs işletmelerinde T.C. kimlik numarası) ve vergi dairesi bilgisi zorunludur. Kullanıcının buna rağmen mevzuat gereği tüketici sayıldığı hallerde 6502 sayılı Tüketicinin Korunması Hakkında Kanundan doğan hakları saklıdır.</p>
 
       <h2>2. Hesap ve kullanıcılar</h2>
       <ul>
@@ -38,7 +38,7 @@ export default function Terms() {
       <h2>4. Müşteri verileri</h2>
       <ul>
         <li>Panele yüklenen veya ERP&apos;den aktarılan veriler Müşteriye aittir. Pusula bu verileri yalnızca Hizmeti sunmak için işler; satmaz, reklam amacıyla kullanmaz.</li>
-        <li>Bu verilerdeki kişisel veriler bakımından Müşteri veri sorumlusu, Pusula veri işleyendir. Müşteri, verileri hukuka uygun şekilde topladığını ve aktarma yetkisi olduğunu kabul eder. Ayrıntılar <Link href="/gizlilik">Gizlilik politikası</Link>ndadır.</li>
+        <li>Bu verilerdeki kişisel veriler bakımından Müşteri veri sorumlusu, Pusula veri işleyendir. Müşteri, verileri hukuka uygun şekilde topladığını ve aktarma yetkisi olduğunu kabul eder. Ayrıntılar <Link href="/veri-isleme">Veri işleme sözleşmesi</Link> ve <Link href="/gizlilik">Gizlilik politikası</Link>ndadır.</li>
         <li>Müşteri firmayı ve tüm verilerini Firma ayarlarından dilediği zaman silebilir. Sözleşme sona erdiğinde veriler, Müşterinin talebi üzerine veya erişim durduktan sonra [90] gün içinde silinir.</li>
       </ul>
 
@@ -55,6 +55,7 @@ export default function Terms() {
       <ul>
         <li>Pusula Hizmetin kesintisiz ve hatasız çalışması için makul çabayı gösterir; planlı bakımlar önceden duyurulur. Panelde gösterilen tahmin ve öneriler bilgi amaçlıdır; ticari kararların sorumluluğu Müşteriye aittir.</li>
         <li>Pusula&apos;nın sorumluluğu, kasıt ve ağır ihmal halleri saklı kalmak üzere, zararın doğduğu tarihten önceki 12 ayda Müşterinin ödediği abonelik bedeliyle sınırlıdır. Dolaylı zararlar, kâr kaybı ve veri kaybından doğan zararlar kapsam dışındadır.</li>
+        <li>Bu maddedeki sınırlama ve istisnalar yalnızca hafif kusur hallerinde uygulanır. Zarar kast veya ağır kusurdan doğmuşsa, 6098 sayılı Türk Borçlar Kanunu m.115 uyarınca uygulanmaz. Emredici hükümlerden ve tüketici mevzuatından doğan haklar saklıdır.</li>
       </ul>
 
       <h2>8. Fikri mülkiyet</h2>
