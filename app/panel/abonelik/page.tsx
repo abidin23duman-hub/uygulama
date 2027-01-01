@@ -45,6 +45,7 @@ export default async function Billing({ searchParams }: { searchParams: Promise<
         {!ctx.app && owner && mode === "off" && a.state !== "active" && <p className="note" style={{ marginTop: 10 }}>Ödeme altyapısı henüz yapılandırılmadı. Abonelik için bizimle iletişime geçin.</p>}
         {!ctx.app && !owner && <p className="note" style={{ marginTop: 10 }}>Aboneliği firma sahibi yönetir.</p>}
         {!ctx.app && owner && a.state === "active" && <form action={cancel} style={{ marginTop: 12 }}><button className="ghost" type="submit" id="abonelik-iptal">Aboneliği iptal et</button><span className="hint" style={{ marginLeft: 10 }}>Ödenmiş dönem sonuna kadar panel açık kalır. Plan değişikliği için destek ekibimize yazın.</span></form>}
+        {owner && a.state === "locked" && <p style={{ marginTop: 10 }}><a href="/panel/ayarlar/disa-aktar" download>Verilerimi Excel olarak indir</a></p>}
       </Card>
       {canBuy && (
         <Card title={a.state === "trial" ? "Abone olun" : "Aboneliği başlatın"} note={mode === "iyzico" && isSandbox() ? "iyzico sandbox ortamı: test kartlarıyla ödeme yapılır, gerçek tahsilat olmaz." : mode === "test" ? "Ödeme anahtarı tanımlı değil; ödeme adımı taklit edilir." : undefined}>

@@ -19,6 +19,9 @@ export type DemoInput = z.infer<typeof demoSchema>;
 /** Bir IP'den saatte en çok bu kadar talep kabul edilir. */
 export const DEMO_RATE_LIMIT = 5;
 
+/** Demo talepleri bu süre sonunda silinir (günlük cron). Gizlilik metnindeki süreyle aynı olmalı. */
+export const DEMO_RETENTION_DAYS = 365;
+
 /** ADMIN_EMAILS (virgülle ayrılmış) listesindeki kullanıcılar demo taleplerini panelde görür. */
 export const isAdminEmail = (email: string, env: Record<string, string | undefined> = process.env) =>
   (env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean).includes(email.trim().toLowerCase());

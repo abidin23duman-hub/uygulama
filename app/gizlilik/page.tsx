@@ -24,13 +24,16 @@ export default function Privacy() {
       <table>
         <thead><tr><th>Kategori</th><th>Veriler</th></tr></thead>
         <tbody>
-          <tr><td>Kimlik</td><td>Ad, soyad; fatura için T.C. kimlik veya vergi kimlik numarası</td></tr>
+          <tr><td>Kimlik</td><td>Ad, soyad; fatura için T.C. kimlik veya vergi kimlik numarası ve vergi dairesi</td></tr>
           <tr><td>İletişim</td><td>E-posta adresi, cep telefonu, fatura adresi</td></tr>
           <tr><td>Müşteri işlem</td><td>Firma ve üyelik bilgileri, rol, davetler, abonelik planı ve durumu, fatura unvanı</td></tr>
           <tr><td>İşlem güvenliği</td><td>Şifre (geri döndürülemez biçimde özetlenmiş), oturum çerezi, IP adresi, giriş ve işlem kayıtları</td></tr>
           <tr><td>Finans</td><td>Ödeme işlem referansları. Kart bilgileri Pusula tarafından görülmez ve saklanmaz; doğrudan ödeme kuruluşu iyzico tarafından alınır.</td></tr>
         </tbody>
       </table>
+
+      <h3>Demo talebi</h3>
+      <p>Demo talep formunda paylaştığınız ad soyad, firma, e-posta, telefon ile isteğe bağlı sektör, ERP, şehir ve not bilgileri ve kötüye kullanımı önlemek için IP adresiniz; talebinizi değerlendirmek, sizinle iletişime geçmek ve demo sunmak amacıyla işlenir. Hukuki sebep, sözleşmenin kurulması (KVKK m.5/2-c) ve meşru menfaattir (m.5/2-f). Bu bilgiler talep tarihinden itibaren 1 yıl saklanır ve süre sonunda silinir; bir uyuşmazlık varsa ilgili kayıtlar zamanaşımı süresi boyunca tutulabilir.</p>
 
       <h2>3. İşleme amaçları ve hukuki sebepler</h2>
       <ul>
@@ -53,7 +56,11 @@ export default function Privacy() {
         <li><b>Yetkili kamu kurum ve kuruluşları:</b> yasal talep halinde.</li>
       </ul>
       <h3>Yurt dışına aktarım</h3>
-      <p>Hizmet yurt dışındaki altyapı üzerinde çalıştığından, Hizmeti kullanırken işlenen kişisel veriler (kimlik, iletişim, müşteri işlem ve işlem güvenliği verileri ile Müşteri firmaların panele yüklediği veriler) <b>Amerika Birleşik Devletleri</b>&apos;ne (Vercel Inc., uygulama sunucuları) ve <b>Almanya</b>&apos;ya (Neon, Frankfurt veritabanı sunucuları) aktarılmaktadır. Kişisel Verileri Koruma Kurulu tarafından bu ülkeler hakkında verilmiş bir yeterlilik kararı bulunmadığından aktarım, KVKK m.9/4 uyarınca Kurulca ilan edilen <b>standart sözleşme</b> (veri sorumlusundan veri işleyene aktarım) güvencesine dayanılarak yapılır. Standart sözleşme, imzaların tamamlanmasından itibaren 5 iş günü içinde Kişisel Verileri Koruma Kurumu&apos;na bildirilir.</p>
+      <p>Hizmet yurt dışındaki altyapı üzerinde çalıştığından, Hizmeti kullanırken işlenen kişisel veriler (kimlik, iletişim, müşteri işlem ve işlem güvenliği verileri ile Müşteri firmaların panele yüklediği veriler) <b>Amerika Birleşik Devletleri</b>&apos;ne (Vercel Inc., uygulama sunucuları) ve <b>Almanya</b>&apos;ya (Neon, Frankfurt veritabanı sunucuları) aktarılmaktadır. {l.sccSigned ? (
+        <>Kişisel Verileri Koruma Kurulu tarafından bu ülkeler hakkında verilmiş bir yeterlilik kararı bulunmadığından aktarım, KVKK m.9/4 uyarınca Kurulca ilan edilen <b>standart sözleşme</b> (veri sorumlusundan veri işleyene aktarım) güvencesine dayanılarak yapılır. Standart sözleşme, imzaların tamamlanmasından itibaren 5 iş günü içinde Kişisel Verileri Koruma Kurumu&apos;na bildirilir.</>
+      ) : (
+        <>[Aktarım güvencesi: standart sözleşmeler imzalanıp Kurum&apos;a bildirildikten sonra LEGAL_SCC_SIGNED=1 yapılmalı.]</>
+      )}</p>
 
       <h3>Yapay zekâ özellikleri</h3>
       <p>Profesyonel ve Kurumsal paketlerdeki yapay zekâ özellikleri, Anthropic PBC&apos;nin Claude modellerini API üzerinden kullanır. Bu özellikler kullanıldığında:</p>
@@ -71,6 +78,7 @@ export default function Privacy() {
         <li>Hesap ve üyelik verileri: hesap silinene kadar; silme talebinde derhal silinir.</li>
         <li>Firma verileri: firma silinene kadar; Müşteri firmayı silebilir veya sözleşme sona erdiğinde talep halinde silinir.</li>
         <li>Fatura ve muhasebe kayıtları: 10 yıl.</li>
+        <li>Demo talepleri: talep tarihinden itibaren 1 yıl.</li>
         <li>Erişim ve işlem güvenliği kayıtları: 2 yıl.</li>
         <li>Yedekler: en geç 30 gün içinde yenileriyle değiştirilerek silinir.</li>
       </ul>

@@ -43,7 +43,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             <div><Link href="/" className="slogo" style={{ color: "#fff" }}><Logo light />Pusula</Link><p style={{ maxWidth: "36ch" }}>Distribütörler ve toptancılar için günlük yönetim paneli. Logo, Mikro ve Netsis ile çalışır.</p></div>
             <div><h4>Ürün</h4><Link href="/#ozellikler">Özellikler</Link><Link href="/sektorler">Sektörler</Link><Link href="/entegrasyonlar">Entegrasyonlar</Link><Link href="/fiyatlar">Fiyatlar</Link></div>
             <div><h4>Başlayın</h4><Link href="/kayit">Ücretsiz deneyin</Link><Link href="/demo">Demo isteyin</Link><Link href="/giris">Giriş yapın</Link></div>
-            <div><h4>Yasal</h4><Link href="/gizlilik">Gizlilik ve KVKK</Link><Link href="/kosullar">Kullanım koşulları</Link><Link href="/hesap-silme">Hesap silme</Link><a href={`mailto:${l.email}`}>{l.email}</a></div>
+            <div><h4>Yasal</h4><Link href="/gizlilik">Gizlilik ve KVKK</Link><Link href="/kosullar">Kullanım koşulları</Link><Link href="/veri-isleme">Veri işleme sözleşmesi</Link><Link href="/hesap-silme">Hesap silme</Link><a href={`mailto:${l.email}`}>{l.email}</a></div>
           </div>
           <div className="copy">© {new Date().getFullYear()} {l.company}. Tüm hakları saklıdır.</div>
         </div>

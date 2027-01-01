@@ -16,6 +16,7 @@ export function LoginForm({ demo, signup, notice }: { demo: boolean; signup: boo
       {state.error && <p className="err" role="alert">{state.error}</p>}
       <button type="submit" disabled={pending}>{pending ? "Giriş yapılıyor…" : "Giriş yap"}</button>
       {signup ? <p className="hint">Hesabınız yok mu? <Link href="/kayit">Firmanızı oluşturun</Link></p> : <p className="hint">Hesabınızı firma yöneticiniz oluşturur veya davet eder.</p>}
+      <p className="hint">Şifrenizi mi unuttunuz? Firma sahibinizden şifre bağlantısı isteyin; firma sahibiyseniz bize ulaşın.</p>
       <LegalLinks />
       {demo && <p className="hint">Demo: patron@pusula.demo / demo1234 (farklı sektörlerden altı firmaya erişir)</p>}
     </form>

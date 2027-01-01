@@ -6,6 +6,7 @@ import { Card, Table } from "@/components/ui";
 import { PageHead } from "@/components/header";
 import { changeRole, pendingInvites, removeMember, revokeInvite } from "./actions";
 import { InviteForm, RoleSelect } from "./forms";
+import { ResetLinkButton } from "./reset-form";
 
 export const metadata: Metadata = { title: "Ekip" };
 const ROLE = { owner: "Sahip", manager: "Yönetici", viewer: "İzleyici", field: "Saha personeli" } as const;
@@ -29,7 +30,7 @@ export default async function Team() {
             rows={people.map((p) => [
               p.name, p.email,
               owner && p.id !== ctx.user.id ? <RoleSelect key="r" userId={p.id} role={p.role} action={changeRole} /> : ROLE[p.role],
-              owner && p.id !== ctx.user.id ? <form key="d" action={removeMember}><input type="hidden" name="userId" value={p.id} /><button className="ghost" type="submit">Çıkar</button></form> : p.id === ctx.user.id ? <span className="hint">Siz</span> : null,
+              owner && p.id !== ctx.user.id ? <div key="d">{p.role !== "owner" && <ResetLinkButton userId={p.id} />}<form action={removeMember}><input type="hidden" name="userId" value={p.id} /><button className="ghost" type="submit">Çıkar</button></form></div> : p.id === ctx.user.id ? <span className="hint">Siz</span> : null,
             ])} />
         </Card>
         <Card title="Kullanıcı davet et" note="Davet bağlantısını kişiye siz iletirsiniz. E-posta ile otomatik gönderim sonraki adımda eklenecek.">

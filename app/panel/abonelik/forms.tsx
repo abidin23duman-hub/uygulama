@@ -49,6 +49,7 @@ export function CheckoutForm({ plans, current, info, testMode }: { plans: Plan[]
         <label>Cep telefonu<input id="b-phone" name="phone" defaultValue={v.phone} inputMode="tel" placeholder="05xx xxx xx xx" autoComplete="tel" required /></label>
         <label>Fatura unvanı<input id="b-company" name="company" defaultValue={v.company} autoComplete="organization" required /></label>
         <label>VKN veya TCKN<input id="b-tax" name="taxId" defaultValue={v.taxId} inputMode="numeric" required /></label>
+        <label>Vergi dairesi<input id="b-taxoffice" name="taxOffice" defaultValue={v.taxOffice} required /></label>
         <label>Şehir<input id="b-city" name="city" defaultValue={v.city} autoComplete="address-level2" required /></label>
       </div>
       <div className="fgrid"><label>Fatura adresi<input id="b-address" name="address" defaultValue={v.address} autoComplete="street-address" required /></label></div>
