@@ -8,7 +8,7 @@ import { PageHead } from "@/components/header";
 import { headers } from "next/headers";
 import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { ImportForm } from "./form";
+import { ImportForm, SnapshotForm } from "./form";
 import { ConnectorItem, NewConnector, type ConnectorRow } from "./connectors";
 import { publicUrl } from "@/lib/public-url";
 
@@ -50,6 +50,14 @@ export default async function Data() {
           <h2 style={{ marginTop: 22 }}>Son eşitlemeler</h2>
           <Table stack cols={[{ head: "Zaman" }, { head: "Veri" }, { head: "Satır", num: true }, { head: "Durum" }]}
             rows={runs.map((r) => [when(r.createdAt), ENTITY[r.entity] ?? r.entity.replace("ajan:", "Bağlayıcı: "), int(r.rows), r.ok ? <Chip key="o" kind="ok">Başarılı</Chip> : <span key="e" title={r.message ?? ""}><Chip kind="bad">Hata</Chip> <span className="hint">{r.message}</span></span>])} />
+        </Card>
+      </div>
+      <div className="r11">
+        <Card title="Alacak yaşlandırma yükle" note="Müşteri ile 0-30, 31-60, 61-90, 90+ sütunları; ya da müşteri, fatura tarihi, kalan tutar. Dosya güncel alacağın tamamı olmalı: dosyada olmayan müşterinin alacağı sıfırlanır.">
+          <SnapshotForm kind="alacak" allowed={canEdit} />
+        </Card>
+        <Card title="Stok ve son kullanma tarihi yükle" note="Ürün, son kullanma tarihi, miktar, tutar (ya da birim maliyet). İsteğe bağlı: parti. Dosya güncel stoğun tamamı olmalı: önceki liste silinir.">
+          <SnapshotForm kind="stok" allowed={canEdit} />
         </Card>
       </div>
     </>
