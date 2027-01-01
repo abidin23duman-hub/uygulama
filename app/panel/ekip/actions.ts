@@ -8,6 +8,7 @@ import { db, schema as s } from "@/db";
 import { canImport, requireCtx } from "@/lib/auth";
 import { hashKey } from "@/lib/apikey";
 import { publicUrl } from "@/lib/public-url";
+import { resetLink } from "@/lib/reset";
 
 export type InviteState = { error?: string; link?: string; email?: string; role?: string };
 const INVITE_DAYS = 7;
@@ -69,4 +70,19 @@ export async function removeMember(form: FormData) {
 
 export async function pendingInvites(tid: string) {
   return db.select().from(s.invites).where(and(eq(s.invites.tenantId, tid), isNull(s.invites.acceptedAt), gt(s.invites.expiresAt, new Date()))).orderBy(s.invites.createdAt);
+}
+
+export type ResetLinkState = { error?: string; link?: string };
+
+/** Firma sahibi, yalnızca kendi firmalarında kayıtlı ve sahip olmayan kullanıcılara bağlantı üretebilir. */
+export async function createResetLink(_: ResetLinkState, form: FormData): Promise<ResetLinkState> {
+  const ctx = await requireCtx();
+  if (ctx.role !== "owner") return { error: "Bunu yalnızca firma sahibi yapabilir." };
+  const userId = String(form.get("userId"));
+  const theirs = await db.select({ tid: s.memberships.tenantId, role: s.memberships.role }).from(s.memberships).where(eq(s.memberships.userId, userId));
+  const mine = new Set((await db.select({ tid: s.memberships.tenantId }).from(s.memberships)
+    .where(and(eq(s.memberships.userId, ctx.user.id), eq(s.memberships.role, "owner")))).map((m) => m.tid));
+  const allowed = userId !== ctx.user.id && theirs.some((m) => m.tid === ctx.tenant.id) && theirs.every((m) => m.role !== "owner" && mine.has(m.tid));
+  if (!allowed) return { error: "Bu kullanıcı için destek ekibine başvurun." };
+  return { link: (await resetLink(userId)) ?? undefined };
 }

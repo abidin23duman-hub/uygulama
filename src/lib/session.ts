@@ -57,3 +57,27 @@ export async function verifySession(token: string | undefined): Promise<SessionP
     return null;
   }
 }
+
+export const RESET_HOURS = 24;
+const RESET_AUD = "sifre-sifirlama";
+/** Şifre özeti değişince bağlantı geçersiz olur; böylece ayrı tablo gerekmeden tek kullanımlıktır. */
+export const passwordMark = (passwordHash: string) => createHash("sha256").update(passwordHash).digest("hex").slice(0, 32);
+
+export async function signReset(uid: string, passwordHash: string) {
+  return new SignJWT({ uid, pm: passwordMark(passwordHash) })
+    .setProtectedHeader({ alg: "HS256" })
+    .setAudience(RESET_AUD)
+    .setIssuedAt()
+    .setExpirationTime(`${RESET_HOURS}h`)
+    .sign(secret());
+}
+
+export async function verifyReset(token: string): Promise<{ uid: string; pm: string } | null> {
+  try {
+    const { payload } = await jwtVerify(token, secret(), { algorithms: ["HS256"], audience: RESET_AUD });
+    if (typeof payload.uid !== "string" || typeof payload.pm !== "string") return null;
+    return { uid: payload.uid, pm: payload.pm };
+  } catch {
+    return null;
+  }
+}

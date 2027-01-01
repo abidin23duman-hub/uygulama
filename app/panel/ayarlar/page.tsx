@@ -44,6 +44,11 @@ export default async function Settings() {
         <NewFirmForm />
       </Card>
       {owner && (
+        <Card title="Verilerimi indir" className="mt" note="Firmanın kayıtlarını Excel dosyası olarak indirir. Dosyada kişisel ve ticari veriler bulunur; güvenli yerde saklayın.">
+          <a href="/panel/ayarlar/disa-aktar" download id="disa-aktar">Excel olarak indir</a>
+        </Card>
+      )}
+      {owner && (
         <Card title="Firmayı sil" className="mt" note="Firma ve tüm verileri (satışlar, müşteriler, stok, finans, piyasa kayıtları, ERP bağlantıları, davetler ve kullanıcı üyelikleri) kalıcı olarak silinir; varsa abonelik iptal edilir. Bu işlem geri alınamaz. Kullanıcı hesapları silinmez, yalnızca bu firmadan çıkarılır.">
           <DeleteFirmForm name={ctx.tenant.name} />
         </Card>

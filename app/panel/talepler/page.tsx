@@ -6,6 +6,7 @@ import { requireCtx } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/demo-request";
 import { sectorOf } from "@/lib/sectors";
 import { toggleDemoStatus } from "./actions";
+import { SupportResetForm } from "./reset-form";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,11 @@ export default async function Talepler() {
             </table>
           </div>
         )}
+      </div>
+      <div className="card">
+        <h2>Şifresini unutan kullanıcı</h2>
+        <p className="hint">Bağlantıyı göndermeden önce karşınızdakinin hesabın sahibi olduğundan emin olun (kayıtlı telefonundan arayın).</p>
+        <SupportResetForm />
       </div>
     </>
   );
